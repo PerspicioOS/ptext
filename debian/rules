@@ -1,0 +1,11 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=cmake+ninja
+
+override_dh_auto_configure:
+	dh_auto_configure -- -DCMAKE_BUILD_TYPE=Release -DTEXTUS_BUILD_TESTS=ON
+
+# Testes automáticos (núcleo e documentos), sem tela; os de interface usam o Xvfb
+override_dh_auto_test:
+	QT_QPA_PLATFORM=offscreen HOME=$$(mktemp -d) dh_auto_test --no-parallel

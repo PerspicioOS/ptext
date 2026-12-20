@@ -1,0 +1,15 @@
+textus (0.1.0) unstable; urgency=medium
+
+  * Primeira versão do Textus, o editor de texto do Perspicio OS.
+  * Motor de edição: QTextDocument com layout leve por linha e vista
+    própria (QQuickPaintedItem); destaque incremental com o
+    KSyntaxHighlighting.
+  * Abas, pesquisa e substituição (expressões regulares), ir para a linha,
+    operações de linha, indentação, maiúsculas/minúsculas.
+  * Codificações e finais de linha preservados, gravação atômica,
+    monitoramento de alterações externas, recuperação automática.
+  * Modo de visualização para arquivos muito grandes e binários.
+  * Integração: .desktop, tipos MIME, AppStream, ícone, manual, linha de
+    comando com janela única (--wait, --new-instance).
+
+ -- Perspicio OS <contato@perspicio.invalid>  Sat, 19 Dec 2026 20:00:00 -0300

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Perspicio OS -->
+<component type="desktop-application">
+  <id>org.perspicioos.textus</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Textus</name>
+  <summary>Native, lightweight and minimalist text editor for Perspicio OS</summary>
+  <summary xml:lang="pt-BR">Editor de texto nativo, leve e minimalista do Perspicio OS</summary>
+  <developer id="org.perspicioos">
+    <name>Perspicio OS</name>
+  </developer>
+  <description>
+    <p>
+      Textus is the text editor of Perspicio OS: simple enough for a quick note, efficient for
+      configuration files and capable enough for code. It opens ready to type, with the
+      Liquid Glass look of Perspicio OS.
+    </p>
+    <p xml:lang="pt-BR">
+      O Textus é o editor de texto do Perspicio OS: simples para uma anotação rápida, eficiente
+      para arquivos de configuração e capaz o bastante para código. Abre pronto para escrever,
+      com o visual Liquid Glass do Perspicio OS.
+    </p>
+    <ul>
+      <li>Tabs, search and replace with regular expressions, go to line</li>
+      <li xml:lang="pt-BR">Abas, pesquisa e substituição com expressões regulares, ir para a linha</li>
+      <li>Syntax highlighting for hundreds of languages (KSyntaxHighlighting)</li>
+      <li xml:lang="pt-BR">Destaque de sintaxe para centenas de linguagens (KSyntaxHighlighting)</li>
+      <li>Keeps the original encoding and line endings; never loses data silently</li>
+      <li xml:lang="pt-BR">Preserva a codificação e os finais de linha originais; nunca perde dados em silêncio</li>
+      <li>Automatic recovery of unsaved documents after a crash</li>
+      <li xml:lang="pt-BR">Recuperação automática de documentos não salvos depois de uma falha</li>
+      <li>Large files open in a fast read-only view</li>
+      <li xml:lang="pt-BR">Arquivos grandes abrem numa visualização rápida, só para leitura</li>
+      <li>No telemetry, no tracking, works offline</li>
+      <li xml:lang="pt-BR">Sem telemetria, sem rastreamento, funciona sem internet</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">textus.desktop</launchable>
+  <url type="homepage">https://github.com/PerspicioOS/textus</url>
+  <url type="vcs-browser">https://github.com/PerspicioOS/textus</url>
+  <provides>
+    <binary>textus</binary>
+    <mediatype>text/plain</mediatype>
+  </provides>
+  <categories>
+    <category>Utility</category>
+    <category>TextEditor</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-19">
+      <description>
+        <p>First version.</p>
+        <p xml:lang="pt-BR">Primeira versão.</p>
+      </description>
+    </release>
+  </releases>
+</component>

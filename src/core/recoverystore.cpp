@@ -70,7 +70,7 @@ QString RecoveryStore::defaultRoot()
     QString state = qEnvironmentVariable("XDG_STATE_HOME");
     if (state.isEmpty() || !QDir::isAbsolutePath(state))
         state = QDir::homePath() + QStringLiteral("/.local/state");
-    return state + QStringLiteral("/textus/recovery");
+    return state + QStringLiteral("/ptext/recovery");
 }
 
 QJsonObject RecoveryStore::processIdentity(qint64 pid)
@@ -98,7 +98,7 @@ bool RecoveryStore::beginSession()
 {
     if (!makePrivateDir(m_root))
         return false;
-    // A pasta "textus" acima também só para o usuário
+    // A pasta "ptext" acima também só para o usuário
     QFile::setPermissions(QFileInfo(m_root).absolutePath(), kOwnerOnlyDir);
     const QString id = QUuid::createUuid().toString(QUuid::WithoutBraces);
     m_session = m_root + QLatin1Char('/') + id;
@@ -147,7 +147,7 @@ QList<RecoveryStore::Entry> RecoveryStore::orphans() const
             continue;
         const QJsonObject lock = QJsonDocument::fromJson(readSmall(dir + QStringLiteral("/session.lock"))).object();
         if (isAlive(lock))
-            continue;                       // outro Textus aberto agora
+            continue;                       // outro PText aberto agora
         const QStringList metas = QDir(dir).entryList({QStringLiteral("*.json")}, QDir::Files, QDir::Time);
         bool any = false;
         for (const QString &m : metas) {

@@ -1,4 +1,7 @@
-# Limitações conhecidas (Textus 0.1.0)
+# Limitações conhecidas (PText 0.1.1)
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Textus. A 0.1.1 muda só a identidade
+> (nome PText); as capturas de tela e os números são daquela versão.
 
 ## Do ambiente onde foi feito
 

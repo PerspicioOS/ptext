@@ -23,19 +23,19 @@ tecnologias web nem serviços de rede.
 
 ## Compatibilidade de licenças e obrigações
 
-- **Código do Textus**: MIT (Copyright (c) 2026 Perspicio OS). Permite usar, modificar,
+- **Código do PText**: MIT (Copyright (c) 2026 Perspicio OS). Permite usar, modificar,
   redistribuir, vender e criar derivados, inclusive proprietários, mantendo o aviso de créditos.
-- **Qt (LGPL-3.0)**: o Textus liga as bibliotecas Qt **dinamicamente** e não modifica o Qt, o que
-  atende a LGPL. Quem distribuir o Textus junto com o Qt (por exemplo numa imagem do sistema)
+- **Qt (LGPL-3.0)**: o PText liga as bibliotecas Qt **dinamicamente** e não modifica o Qt, o que
+  atende a LGPL. Quem distribuir o PText junto com o Qt (por exemplo numa imagem do sistema)
   deve oferecer o código-fonte do Qt usado ou indicar onde obtê-lo (no Debian, os pacotes-fonte
   do Qt cumprem isso) e não pode impedir a troca das bibliotecas Qt. Um derivado proprietário do
-  Textus continua podendo usar o Qt sob a LGPL nessas mesmas condições.
+  PText continua podendo usar o Qt sob a LGPL nessas mesmas condições.
 - **KSyntaxHighlighting (MIT)**: compatível; manter o aviso de copyright do KDE ao redistribuir. As
   definições de linguagem e os temas vêm dentro da biblioteca, com as licenças informadas em cada
   arquivo de definição (MIT na maioria; algumas LGPL), todas usadas sem modificação.
 - **Perspicio UI (MIT)**: mesmo autor e licença.
-- Nenhum código de terceiros foi copiado para o Textus. Os quatro controles copiados do Vox
+- Nenhum código de terceiros foi copiado para o PText. Os quatro controles copiados do Vox
   (`SettingRow`, `SettingSwitch`, `OptionSelector`, `NumberStepper`) são do mesmo projeto e da
   mesma licença MIT.
-- O ícone do Textus é original (MIT). Os ícones de tipo de arquivo nas abas vêm do tema de ícones
-  do sistema e não são distribuídos com o Textus.
+- O ícone do PText é original (MIT). Os ícones de tipo de arquivo nas abas vêm do tema de ícones
+  do sistema e não são distribuídos com o PText.

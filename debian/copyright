@@ -1,7 +1,7 @@
 Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
-Upstream-Name: Textus
+Upstream-Name: PText
 Upstream-Contact: Perspicio OS <contato@perspicio.invalid>
-Source: https://github.com/PerspicioOS/textus
+Source: https://github.com/PerspicioOS/ptext
 
 Files: *
 Copyright: 2026 Perspicio OS

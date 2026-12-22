@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — 2026-12-21
+
+O Textus agora se chama **PText**. Só a identidade mudou; interface, funções e ícone são os mesmos.
+
+- Executável, pacote, `.desktop`, AppStream, manual e módulo QML com o nome `ptext`/`PText`.
+- Configurações, recentes, sessão e cópias de recuperação do Textus são copiados na primeira abertura.
+- O pacote substitui o `textus` sozinho; associações de arquivos passam para o PText.
+
 ## 0.1.0 — 2026-12-20
 
 Primeira versão do Textus, o editor de texto do Perspicio OS.

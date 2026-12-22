@@ -1,4 +1,7 @@
-# Textus 0.1.0 — Relatório de desempenho
+# PText 0.1.1 — Relatório de desempenho
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Textus. A 0.1.1 muda só a identidade
+> (nome PText); as capturas de tela e os números são daquela versão.
 
 ## Ambiente (atenção)
 
@@ -15,8 +18,8 @@ alternativas e achar gargalos; no Dell, com a Intel UHD 620, precisam ser medido
 mediana de 3); os valores de cada execução estão nos registros.
 
 Ferramentas, ambas no repositório:
-- `bench/textusbench.cpp` (`-DTEXTUS_BUILD_BENCH=ON`): o motor sem janela.
-- `bench/gui-bench.py`: o aplicativo de verdade, com a variável `TEXTUS_BENCH_PROBE` (só para
+- `bench/ptextbench.cpp` (`-DPTEXT_BUILD_BENCH=ON`): o motor sem janela.
+- `bench/gui-bench.py`: o aplicativo de verdade, com a variável `PTEXT_BENCH_PROBE` (só para
   medição: imprime a hora do primeiro quadro, ou do documento aberto e desenhado, e sai).
 
 ## 1. Aplicativo (janela, QML, Perspicio UI)
@@ -49,7 +52,7 @@ pesquisa em todo o arquivo de 100 MB (75 072 ocorrências) terminou em menos de 
 
 **De onde vêm os ~100 MB a mais com llvmpipe**: do próprio driver OpenGL por software do Mesa
 (`libLLVM` sozinho = 52 MB residentes, mais o gallium e os buffers do rasterizador). No Dell, o
-driver da Intel (iris) não usa o LLVM para desenhar. O Textus em si fica em **~77 MB com um
+driver da Intel (iris) não usa o LLVM para desenhar. O PText em si fica em **~77 MB com um
 documento**, abaixo da meta de 100 MB. Além disso, o Qt deste ambiente não é compartilhado com
 outros programas (PSS ≈ RSS); no Debian com Plasma as bibliotecas Qt já estão na memória e o PSS
 fica menor.
@@ -65,17 +68,17 @@ Tempo até a janela ficar visível (o mesmo método para os dois), com um arquiv
 
 | | Mediana | Execuções |
 |---|---:|---|
-| Textus 0.1.0 | **197 ms** | 570, 197, 196, 162, 206 |
+| PText (então Textus 0.1.0) | **197 ms** | 570, 197, 196, 162, 206 |
 | KWrite 23.08 (KF5, Qt 5) | 249 ms | 251, 277, 229, 249, 236 |
 
 Memória com um arquivo pequeno: KWrite RSS 119 MB / PSS 96 MB, dos quais 39 MB do `libLLVM`
-(llvmpipe) — ou seja, ~80 MB sem o driver, parecido com o Textus. CPU ocioso do KWrite: 0,2–0,3 %.
+(llvmpipe) — ou seja, ~80 MB sem o driver, parecido com o PText. CPU ocioso do KWrite: 0,2–0,3 %.
 
 Ressalvas: é o KWrite do Ubuntu 24.04 (KF5/Qt 5), não o KF6 do Debian 13. O tempo "até a janela
 visível" do KWrite não inclui terminar de abrir arquivos grandes, então não comparamos 10 MB.
 O **Kate** não abriu neste ambiente, então não entrou na comparação.
 
-## 2. Motor (textusbench, sem janela)
+## 2. Motor (ptextbench, sem janela)
 
 | Medição | Mediana |
 |---|---:|
@@ -116,9 +119,9 @@ no máximo ~7 ms, com a tela já colorida em menos de 1 ms.
 ## 5. Roteiro para medir no Dell
 
 ```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DTEXTUS_BUILD_BENCH=ON && cmake --build build
-./build/textusbench 5
-python3 bench/gui-bench.py ./build/textus ~/pasta-com-os-arquivos 5
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPTEXT_BUILD_BENCH=ON && cmake --build build
+./build/ptextbench 5
+python3 bench/gui-bench.py ./build/ptext ~/pasta-com-os-arquivos 5
 ```
 
 O `gui-bench.py` espera na pasta: `codigo-1MB.cpp`, `codigo-10MB.cpp`, `codigo-50MB.cpp`,

@@ -1,16 +1,16 @@
-.\" Textus — manual. Licença MIT. Copyright (c) 2026 Perspicio OS
-.TH TEXTUS 1 "dezembro de 2026" "Textus 0.1.0" "Perspicio OS"
+.\" PText — manual. Licença MIT. Copyright (c) 2026 Perspicio OS
+.TH PTEXT 1 "dezembro de 2026" "PText 0.1.1" "Perspicio OS"
 .SH NOME
-textus \- editor de texto do Perspicio OS
+ptext \- editor de texto do Perspicio OS
 .SH SINOPSE
-.B textus
+.B ptext
 [\fIopções\fR] [\fIarquivo\fR...]
 .SH DESCRIÇÃO
-O \fBTextus\fR é um editor de texto nativo, leve e minimalista. Abre pronto para escrever,
+O \fBPText\fR é um editor de texto nativo, leve e minimalista. Abre pronto para escrever,
 com abas, destaque de sintaxe, pesquisa e substituição, recuperação automática de documentos
 não salvos e uma visualização só para leitura para arquivos muito grandes.
 .PP
-Com o Textus já aberto, \fBtextus arquivo\fR abre o arquivo numa aba nova da janela existente.
+Com o PText já aberto, \fBptext arquivo\fR abre o arquivo numa aba nova da janela existente.
 Caminhos relativos, com espaços ou acentos são aceitos; um arquivo que ainda não existe abre
 vazio e é criado ao salvar.
 .SH OPÇÕES
@@ -19,7 +19,7 @@ vazio e é criado ao salvar.
 Abre os arquivos com a codificação indicada (por exemplo UTF-8, ISO-8859-1, windows-1252).
 .TP
 .BR \-n ", " \-\-new\-instance
-Abre uma janela separada, mesmo com o Textus já aberto.
+Abre uma janela separada, mesmo com o PText já aberto.
 .TP
 .BR \-w ", " \-\-wait
 Só termina quando os arquivos forem fechados. Use em \fBEDITOR\fR e \fBSUDO_EDITOR\fR.
@@ -34,23 +34,23 @@ Mostra a ajuda.
 Mostra a versão.
 .SH EXEMPLOS
 .nf
-textus
-textus documento.txt
-textus arquivo1.txt arquivo2.json
-EDITOR="textus \-\-wait" git commit
-SUDO_EDITOR="textus \-\-wait" sudoedit /etc/fstab
+ptext
+ptext documento.txt
+ptext arquivo1.txt arquivo2.json
+EDITOR="ptext \-\-wait" git commit
+SUDO_EDITOR="ptext \-\-wait" sudoedit /etc/fstab
 .fi
 .SH ARQUIVOS
 .TP
-.I ~/.config/Perspicio/Textus.conf
+.I ~/.config/Perspicio/PText.conf
 Preferências.
 .TP
-.I ~/.local/state/textus/history.ini
+.I ~/.local/state/ptext/history.ini
 Arquivos recentes e sessão.
 .TP
-.I ~/.local/state/textus/recovery/
+.I ~/.local/state/ptext/recovery/
 Cópias de recuperação (só do usuário; apagadas ao fechar normalmente).
 .SH PRIVACIDADE
-O Textus não acessa a internet, não coleta dados e não executa o conteúdo dos arquivos.
+O PText não acessa a internet, não coleta dados e não executa o conteúdo dos arquivos.
 .SH VEJA TAMBÉM
 .BR sudoedit (8)

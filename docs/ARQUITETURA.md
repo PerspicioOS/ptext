@@ -1,4 +1,7 @@
-# Textus 0.1.0 — Relatório de arquitetura
+# PText 0.1.1 — Relatório de arquitetura
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Textus. A 0.1.1 muda só a identidade
+> (nome PText); as capturas de tela e os números são daquela versão.
 
 ## 1. Visão geral
 
@@ -11,15 +14,15 @@
                   └───────────────┬──────────────────────────┬────────────────┘
           singletons QML          │                          │ itens C++
   Documents · Settings · Recovery │                          │ EditorView · LargeFileView
-  TextusApp                       ▼                          ▼          (src/ui)
+  PTextApp                        ▼                          ▼          (src/ui)
 ┌──────────────────────── src/app (QObject, sem desenho) ──────────────────────────┐
 │ DocumentManager (abas, recentes, sessão)   Document (um arquivo aberto)          │
 │ FileWatcher (alterações externas)          SearchController (pesquisa/substituir)│
 │ RecoveryManager (cópias periódicas)        SingleInstance (janela única)         │
-│ Settings (preferências XDG)                TextusApp (integração com o sistema)  │
+│ Settings (preferências XDG)                PTextApp (integração com o sistema)   │
 └───────────────────────────────┬──────────────────────────────────────────────────┘
                                 ▼
-┌──────────────────── src/core — biblioteca textuscore (sem interface) ────────────┐
+┌──────────────────── src/core — biblioteca ptextcore (sem interface) ─────────────┐
 │ encoding (detecção, conversão exata, finais de linha)   fileio (ler, gravar)    │
 │ plainlayout (layout por linha)   highlighter (KSyntaxHighlighting incremental)   │
 │ searchengine   textoperations   textstats   linefileindex   recoverystore        │
@@ -30,7 +33,7 @@ Responsabilidades separadas como pedido: gerenciamento de documentos (`Document`
 (`DocumentManager`), operações de arquivo (`fileio`, `encoding`), motor de edição (`PlainLayout`
 + `EditorView` sobre `QTextDocument`), destaque (`highlighter`), pesquisa (`searchengine` +
 `SearchController`), recuperação (`recoverystore` + `RecoveryManager`), configurações
-(`Settings`), integração com o sistema (`TextusApp`, `SingleInstance`, `main.cpp`, `data/`) e
+(`Settings`), integração com o sistema (`PTextApp`, `SingleInstance`, `main.cpp`, `data/`) e
 interface (`qml/`). O núcleo é uma biblioteca estática sem nada de interface, testada à parte.
 
 Tamanho: ~8 200 linhas de C++ (cabeçalhos incluídos) e ~2 650 de QML, sem contar ~1 900 linhas de testes.
@@ -71,7 +74,7 @@ Tamanho: ~8 200 linhas de C++ (cabeçalhos incluídos) e ~2 650 de QML, sem cont
 
 ### Medições que decidiram (protótipos, Qt 6.8.2, 2 núcleos, renderização por software)
 
-| | TextEdit do Qt Quick | QTextDocument + layout por linha (o do Textus) |
+| | TextEdit do Qt Quick | QTextDocument + layout por linha (o do PText) |
 |---|---|---|
 | Abrir 1 MB | — | 66 ms, ~8 MB |
 | Memória com 1 MB | +142 MB | +8 MB |
@@ -90,7 +93,7 @@ Tamanho: ~8 200 linhas de C++ (cabeçalhos incluídos) e ~2 650 de QML, sem cont
 - **Manutenção**: o código próprio do motor é a vista, o layout e a vista de arquivos grandes (~2 400 linhas); armazenamento, desfazer,
   cursores, forma do texto e definições de linguagem vêm de bibliotecas mantidas (Qt, KDE).
 - **Licenciamento**: Qt (LGPL-3.0, ligação dinâmica) e KSyntaxHighlighting (MIT) são compatíveis
-  com o código MIT do Textus. Ver [DEPENDENCIAS.md](DEPENDENCIAS.md).
+  com o código MIT do PText. Ver [DEPENDENCIAS.md](DEPENDENCIAS.md).
 - **Complexidade**: uma camada a mais que o `TextEdit`, justificada pelos números acima.
 
 ### Limites por tamanho (`Document`)
@@ -104,7 +107,7 @@ Tamanho: ~8 200 linhas de C++ (cabeçalhos incluídos) e ~2 650 de QML, sem cont
 
 O modo de visualização (`LineFileIndex` + `LargeFileView`) guarda só o deslocamento de cada linha
 e lê do disco as linhas visíveis. O arquivo **não** é mapeado na memória de propósito: se outro
-programa o encurtasse, um mapeamento derrubaria o Textus (SIGBUS); a leitura comum só devolve
+programa o encurtasse, um mapeamento derrubaria o PText (SIGBUS); a leitura comum só devolve
 menos dados (há teste para isso).
 
 ## 3. Fluxos principais
@@ -120,7 +123,7 @@ thread da interface → `finishLoad` instala `PlainLayout` e `Highlighter`, dete
 `Encoding::decode` decodifica e **codifica de volta**: se os bytes não forem idênticos ao arquivo,
 o documento fica marcado como "com perda" e salvar por cima é bloqueado (aviso + "Salvar
 como…" ou trocar a codificação). Também bloqueia U+2029/U+FDD0/U+FDD1, que o `QTextDocument`
-transformaria em quebra de linha. Windows-1252 é implementado no próprio Textus (não depende do
+transformaria em quebra de linha. Windows-1252 é implementado no próprio PText (não depende do
 ICU), com os cinco bytes indefinidos mapeados como o WHATWG, para a volta ser exata.
 Ao salvar, um caractere que não existe na codificação gera aviso com o caractere e a linha.
 
@@ -147,7 +150,7 @@ interrompe tudo. Vale para fechar aba, fechar todas, fechar as outras e sair.
 
 ### Recuperação
 `RecoveryManager` copia, no intervalo configurado, cada documento alterado para
-`~/.local/state/textus/recovery/<sessão>/` (conteúdo UTF-8 + metadados: caminho, codificação,
+`~/.local/state/ptext/recovery/<sessão>/` (conteúdo UTF-8 + metadados: caminho, codificação,
 final de linha, linguagem, cursor, retrato do disco). A trava da sessão guarda PID, hora de início
 do processo e `boot_id` (um processo novo com o mesmo PID ou um computador reiniciado não
 enganam). Ao abrir, sessões órfãs são oferecidas; recuperar recria as abas como "não salvas"

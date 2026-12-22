@@ -68,10 +68,10 @@ public:
     Document *createDetached() { return createDocument(); }
     Document *adoptRecovered(Document *doc);
 
-    // Avisado quando as abas pedidas por "textus --wait" forem todas fechadas
+    // Avisado quando as abas pedidas por "ptext --wait" forem todas fechadas
     void watchForClose(const QList<Document *> &docs, std::function<void()> callback);
 
-    static QString statePath();             // ~/.local/state/textus
+    static QString statePath();             // ~/.local/state/ptext
 
 signals:
     void documentsChanged();

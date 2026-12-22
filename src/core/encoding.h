@@ -13,7 +13,7 @@
 // resultado é marcado como "com perda" e o documento abre só para leitura.
 namespace Encoding {
 
-// Nomes canônicos usados em todo o Textus
+// Nomes canônicos usados em todo o PText
 inline constexpr char Utf8[] = "UTF-8";
 inline constexpr char Utf16LE[] = "UTF-16LE";
 inline constexpr char Utf16BE[] = "UTF-16BE";

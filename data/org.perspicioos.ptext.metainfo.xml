@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Copyright (c) 2026 Perspicio OS -->
 <component type="desktop-application">
-  <id>org.perspicioos.textus</id>
+  <id>org.perspicioos.ptext</id>
   <metadata_license>MIT</metadata_license>
   <project_license>MIT</project_license>
-  <name>Textus</name>
+  <name>PText</name>
   <summary>Native, lightweight and minimalist text editor for Perspicio OS</summary>
   <summary xml:lang="pt-BR">Editor de texto nativo, leve e minimalista do Perspicio OS</summary>
   <developer id="org.perspicioos">
@@ -12,12 +12,12 @@
   </developer>
   <description>
     <p>
-      Textus is the text editor of Perspicio OS: simple enough for a quick note, efficient for
+      PText is the text editor of Perspicio OS: simple enough for a quick note, efficient for
       configuration files and capable enough for code. It opens ready to type, with the
       Liquid Glass look of Perspicio OS.
     </p>
     <p xml:lang="pt-BR">
-      O Textus é o editor de texto do Perspicio OS: simples para uma anotação rápida, eficiente
+      O PText é o editor de texto do Perspicio OS: simples para uma anotação rápida, eficiente
       para arquivos de configuração e capaz o bastante para código. Abre pronto para escrever,
       com o visual Liquid Glass do Perspicio OS.
     </p>
@@ -36,19 +36,29 @@
       <li xml:lang="pt-BR">Sem telemetria, sem rastreamento, funciona sem internet</li>
     </ul>
   </description>
-  <launchable type="desktop-id">textus.desktop</launchable>
-  <url type="homepage">https://github.com/PerspicioOS/textus</url>
-  <url type="vcs-browser">https://github.com/PerspicioOS/textus</url>
+  <launchable type="desktop-id">ptext.desktop</launchable>
+  <url type="homepage">https://github.com/PerspicioOS/ptext</url>
+  <url type="vcs-browser">https://github.com/PerspicioOS/ptext</url>
   <provides>
-    <binary>textus</binary>
+    <binary>ptext</binary>
     <mediatype>text/plain</mediatype>
+    <id>org.perspicioos.textus</id>
   </provides>
+  <replaces>
+    <id>org.perspicioos.textus</id>
+  </replaces>
   <categories>
     <category>Utility</category>
     <category>TextEditor</category>
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="0.1.1" date="2026-12-21">
+      <description>
+        <p>Textus is now called PText. Settings and data are carried over automatically.</p>
+        <p xml:lang="pt-BR">O Textus agora se chama PText. Configurações e dados são aproveitados automaticamente.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-19">
       <description>
         <p>First version.</p>

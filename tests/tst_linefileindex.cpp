@@ -98,7 +98,7 @@ private slots:
     }
     void fileShrinkingIsSafe()
     {
-        // Outro programa encurta o arquivo depois do índice: ler não pode derrubar o Textus
+        // Outro programa encurta o arquivo depois do índice: ler não pode derrubar o PText
         const QString p = write(QStringLiteral("encolhe.txt"), QByteArray("1\n2\n3\n4\n5\n"));
         LineFileIndex idx;
         QVERIFY(idx.build(p, QStringLiteral("UTF-8"), false));

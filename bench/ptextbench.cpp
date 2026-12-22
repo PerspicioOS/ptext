@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Perspicio OS
 //
-// textusbench: medições do motor do Textus sem a janela (o mesmo código do aplicativo).
-// Cada medição roda N vezes e mostra a mediana. Uso: textusbench [repetições]
+// ptextbench: medições do motor do PText sem a janela (o mesmo código do aplicativo).
+// Cada medição roda N vezes e mostra a mediana. Uso: ptextbench [repetições]
 #include "core/encoding.h"
 #include "core/fileio.h"
 #include "core/highlighter.h"
@@ -93,7 +93,7 @@ int main(int argc, char **argv)
     QGuiApplication app(argc, argv);
     if (argc > 1) g_runs = qMax(1, atoi(argv[1]));
     QTemporaryDir dir;
-    std::printf("Textus %s - textusbench (mediana de %d execuções)\n\n", TEXTUS_VERSION, g_runs);
+    std::printf("PText %s - ptextbench (mediana de %d execuções)\n\n", PTEXT_VERSION, g_runs);
 
     // 1. Abrir arquivos: ler + decodificar + montar o documento
     for (qint64 mb : {1, 10, 50}) {

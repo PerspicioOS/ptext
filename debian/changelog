@@ -1,3 +1,15 @@
+ptext (0.1.1) unstable; urgency=medium
+
+  * O Textus agora se chama PText: nome, executável, pacote, atalho, AppStream,
+    manual e módulo QML. Interface, funções, ícone e licença (MIT) não mudaram.
+  * Na primeira abertura, copia do Textus as configurações, os arquivos
+    recentes, a sessão e as cópias de recuperação. Os originais são mantidos.
+  * O pacote substitui o textus sozinho (Conflicts/Replaces/Provides), sem
+    desinstalação manual. As associações de arquivos passam para o PText.
+  * textus.desktop (oculto) e o comando textus continuam como ponte.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Mon, 21 Dec 2026 11:00:00 -0300
+
 textus (0.1.0) unstable; urgency=medium
 
   * Primeira versão do Textus, o editor de texto do Perspicio OS.

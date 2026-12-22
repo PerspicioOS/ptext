@@ -1,16 +1,16 @@
-# Textus
+# PText
 
 **Native, lightweight and minimalist text editor for Perspicio OS.**
 
-O Textus é o editor de texto do Perspicio OS: simples para uma anotação, eficiente para um
+O PText é o editor de texto do Perspicio OS: simples para uma anotação, eficiente para um
 arquivo de configuração e capaz o bastante para código. Fica entre o Bloco de Notas do Windows e
 o Kate do KDE. Não é uma IDE nem um processador de textos.
 
-![Textus](docs/images/textus-principal.png)
+![PText](docs/images/ptext-principal.png)
 
-- Versão: **0.1.0** · Licença: **MIT** · Plataforma: Linux (referência: Debian 13 + KDE Plasma/Wayland)
+- Versão: **0.1.1** · Licença: **MIT** · Plataforma: Linux (referência: Debian 13 + KDE Plasma/Wayland)
 - Feito em C++17, Qt 6 e QML, com a aparência da **Perspicio UI** (Liquid Glass)
-- Quarto aplicativo nativo do ecossistema, depois do Fine, do Iris e do Vox
+- Quarto aplicativo nativo do ecossistema, depois do Fine, do PImage e do Vox
 
 ## O que ele faz
 
@@ -43,7 +43,7 @@ o Kate do KDE. Não é uma IDE nem um processador de textos.
   abrem para leitura se o usuário pedir.
 - **Barra de status**: linha/coluna, seleção, palavras, caracteres, linguagem, codificação e final
   de linha (os três últimos clicáveis).
-- **Uma janela só**: `textus arquivo` com o Textus aberto vira uma aba nova. `--wait` para
+- **Uma janela só**: `ptext arquivo` com o PText aberto vira uma aba nova. `--wait` para
   `git commit`, `crontab -e` e `sudoedit`.
 - **Privacidade**: nada de internet, telemetria, contas ou nuvem; nunca executa o conteúdo dos arquivos.
 
@@ -65,38 +65,38 @@ o Kate do KDE. Não é uma IDE nem um processador de textos.
 | Esc | Fechar a pesquisa | Ctrl+U / Ctrl+Shift+U | MAIÚSCULAS / minúsculas |
 
 Conflitos verificados: nenhum desses é atalho global padrão do KDE Plasma 6. Ctrl+Alt+S, Alt+↑/↓
-e Ctrl+Shift+T só valem com a janela do Textus ativa.
+e Ctrl+Shift+T só valem com a janela do PText ativa.
 
 ## Linha de comando
 
 ```sh
-textus                                   # documento vazio (ou a sessão anterior, se ligada)
-textus documento.txt                     # abre (caminhos relativos, com espaços e acentos)
-textus script.py arquivo2.json           # vários arquivos, uma aba cada
-textus --encoding windows-1252 antigo.txt
-textus --new-instance                    # outra janela
-EDITOR="textus --wait" git commit
-SUDO_EDITOR="textus --wait" sudoedit /etc/fstab   # arquivos do sistema, sem rodar como root
-textus --help ; textus --version         # funcionam sem tela
+ptext                                   # documento vazio (ou a sessão anterior, se ligada)
+ptext documento.txt                     # abre (caminhos relativos, com espaços e acentos)
+ptext script.py arquivo2.json           # vários arquivos, uma aba cada
+ptext --encoding windows-1252 antigo.txt
+ptext --new-instance                    # outra janela
+EDITOR="ptext --wait" git commit
+SUDO_EDITOR="ptext --wait" sudoedit /etc/fstab   # arquivos do sistema, sem rodar como root
+ptext --help ; ptext --version         # funcionam sem tela
 ```
 
 Os argumentos são só dados: nada passa por shell. Um nome que ainda não existe abre vazio e é
-criado ao salvar. O Textus se recusa a abrir como root (use `sudoedit`, ou `--allow-root`).
+criado ao salvar. O PText se recusa a abrir como root (use `sudoedit`, ou `--allow-root`).
 
 ## Compilar e instalar (Debian 13)
 
-O Textus usa o Perspicio UI instalado no sistema (`qml6-module-perspicio-ui` ≥ 0.1.0). Gere e
+O PText usa o Perspicio UI instalado no sistema (`qml6-module-perspicio-ui` ≥ 0.1.0). Gere e
 instale esse pacote primeiro, na pasta do `perspicio-ui`:
 
 ```sh
 ./build-deb.sh && sudo apt install ../qml6-module-perspicio-ui_*.deb
 ```
 
-Depois, na pasta do Textus:
+Depois, na pasta do PText:
 
 ```sh
 ./build-deb.sh                           # instala as dependências de compilação e gera o .deb
-sudo apt install ../textus_0.1.0_amd64.deb
+sudo apt install ../ptext_0.1.1_amd64.deb
 ```
 
 Compilar sem empacotar:
@@ -107,11 +107,11 @@ sudo apt install cmake ninja-build qt6-base-dev qt6-declarative-dev libkf6syntax
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ctest --test-dir build --output-on-failure       # 11 conjuntos de testes
-./build/textus
+./build/ptext
 ```
 
 Instalar **não muda o editor padrão** e não remove Kate, KWrite nem outros editores. Para usar o
-Textus nos arquivos de texto (inclusive pelo Fine): Textus › Configurações › Comportamento ›
+PText nos arquivos de texto (inclusive pelo Fine): PText › Configurações › Comportamento ›
 "Editor de texto padrão", ou Configurações do sistema › Aplicativos padrão. Desinstalar não apaga
 documentos nem configurações.
 
@@ -119,11 +119,33 @@ documentos nem configurações.
 
 | O quê | Onde |
 |---|---|
-| Configurações | `~/.config/Perspicio/Textus.conf` |
-| Arquivos recentes e sessão | `~/.local/state/textus/history.ini` |
-| Cópias de recuperação | `~/.local/state/textus/recovery/` (pasta 0700, arquivos 0600; apagadas ao fechar normalmente) |
+| Configurações | `~/.config/Perspicio/PText.conf` |
+| Arquivos recentes e sessão | `~/.local/state/ptext/history.ini` |
+| Cópias de recuperação | `~/.local/state/ptext/recovery/` (pasta 0700, arquivos 0600; apagadas ao fechar normalmente) |
 
 `$XDG_CONFIG_HOME` e `$XDG_STATE_HOME` são respeitados.
+
+## Vindo do Textus
+
+O PText é o antigo Textus, com outro nome. Instale o pacote novo por cima, sem desinstalar o antigo: ele substitui o `textus` sozinho. Feche o
+Textus antes, para que as últimas alterações dele entrem na cópia.
+
+    sudo apt install ../ptext_0.1.1_amd64.deb
+
+Na primeira abertura, o PText **copia** os dados do Textus:
+
+| Antes | Agora |
+|---|---|
+| `~/.config/Perspicio/Textus.conf` | `~/.config/Perspicio/PText.conf` |
+| `~/.local/state/textus/history.ini` | `~/.local/state/ptext/history.ini` |
+| `~/.local/state/textus/recovery/` | `~/.local/state/ptext/recovery/` |
+
+Nada do Textus é apagado, e nada que o PText já tenha é sobrescrito. As cópias de recuperação podem ter
+texto dos seus documentos; depois de conferir tudo, você pode apagar `~/.local/state/textus` à mão.
+
+As associações de arquivos (`mimeapps.list`) passam de `textus.desktop` para `ptext.desktop`. O pacote
+mantém um `textus.desktop` oculto e o comando `textus` como ponte: imagens, documentos e atalhos fixados
+que ainda usem o nome antigo abrem o PText.
 
 ## Documentação
 
@@ -133,7 +155,7 @@ documentos nem configurações.
 - [Dependências e licenças](docs/DEPENDENCIAS.md)
 - [Uso da Perspicio UI e componentes candidatos](docs/PERSPICIO-UI.md)
 - [Limitações conhecidas](docs/LIMITACOES.md)
-- [Changelog](CHANGELOG.md) · manual: `man textus`
+- [Changelog](CHANGELOG.md) · manual: `man ptext`
 
 ## Licença
 

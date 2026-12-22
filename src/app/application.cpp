@@ -27,7 +27,7 @@
 
 namespace {
 
-TextusApp *g_instance = nullptr;
+PTextApp *g_instance = nullptr;
 
 // Linguagens mais usadas, no topo da lista (nomes do KSyntaxHighlighting)
 const char *const kPriorityLanguages[] = {
@@ -36,7 +36,7 @@ const char *const kPriorityLanguages[] = {
     "Fstab", "Apache Configuration", "Makefile", "Diff",
 };
 
-// Tipos de arquivo para "Tornar o Textus o editor padrão"
+// Tipos de arquivo para "Tornar o PText o editor padrão"
 const char *const kDefaultMimeTypes[] = {
     "text/plain", "text/markdown", "text/x-python", "text/x-csrc", "text/x-chdr", "text/x-c++src",
     "text/x-c++hdr", "application/json", "application/xml", "text/xml", "application/x-yaml",
@@ -46,34 +46,34 @@ const char *const kDefaultMimeTypes[] = {
 
 }   // namespace
 
-TextusApp::TextusApp(QObject *parent)
+PTextApp::PTextApp(QObject *parent)
     : QObject(parent)
 {
     g_instance = this;
 }
 
-TextusApp *TextusApp::instance()
+PTextApp *PTextApp::instance()
 {
     return g_instance;
 }
 
-TextusApp *TextusApp::create(QQmlEngine *, QJSEngine *)
+PTextApp *PTextApp::create(QQmlEngine *, QJSEngine *)
 {
     QJSEngine::setObjectOwnership(g_instance, QJSEngine::CppOwnership);
     return g_instance;
 }
 
-QString TextusApp::version() const { return QCoreApplication::applicationVersion(); }
-QString TextusApp::qtVersion() const { return QString::fromLatin1(qVersion()); }
-QString TextusApp::syntaxVersion() const { return QStringLiteral(KSYNTAXHIGHLIGHTING_VERSION_STRING); }
-QString TextusApp::homePath() const { return QDir::homePath(); }
-QString TextusApp::settingsFile() const
+QString PTextApp::version() const { return QCoreApplication::applicationVersion(); }
+QString PTextApp::qtVersion() const { return QString::fromLatin1(qVersion()); }
+QString PTextApp::syntaxVersion() const { return QStringLiteral(KSYNTAXHIGHLIGHTING_VERSION_STRING); }
+QString PTextApp::homePath() const { return QDir::homePath(); }
+QString PTextApp::settingsFile() const
 {
     Settings *s = Settings::instance();
     return s ? displayPath(s->fileName()) : QString();
 }
 
-QVariantList TextusApp::languages() const
+QVariantList PTextApp::languages() const
 {
     KSyntaxHighlighting::Repository *repo = Document::repository();
     QVariantList list;
@@ -113,7 +113,7 @@ QVariantList TextusApp::languages() const
     return list;
 }
 
-QVariantList TextusApp::encodings() const
+QVariantList PTextApp::encodings() const
 {
     QVariantList list;
     const QStringList priority = Encoding::priorityEncodings();
@@ -128,7 +128,7 @@ QVariantList TextusApp::encodings() const
     return list;
 }
 
-QStringList TextusApp::monospaceFamilies() const
+QStringList PTextApp::monospaceFamilies() const
 {
     QStringList out;
     const QStringList fams = QFontDatabase::families();
@@ -138,29 +138,29 @@ QStringList TextusApp::monospaceFamilies() const
     return out;
 }
 
-QString TextusApp::systemMonospaceFamily() const
+QString PTextApp::systemMonospaceFamily() const
 {
     return QFontDatabase::systemFont(QFontDatabase::FixedFont).family();
 }
 
-QString TextusApp::urlToPath(const QUrl &url) const
+QString PTextApp::urlToPath(const QUrl &url) const
 {
     return url.isLocalFile() ? url.toLocalFile() : url.toString();
 }
 
-QUrl TextusApp::pathToUrl(const QString &path) const
+QUrl PTextApp::pathToUrl(const QString &path) const
 {
     return QUrl::fromLocalFile(path);
 }
 
-QUrl TextusApp::folderUrl(const QString &filePath) const
+QUrl PTextApp::folderUrl(const QString &filePath) const
 {
     if (filePath.isEmpty())
         return QUrl::fromLocalFile(QStandardPaths::writableLocation(QStandardPaths::DocumentsLocation));
     return QUrl::fromLocalFile(QFileInfo(filePath).absolutePath());
 }
 
-QString TextusApp::displayPath(const QString &path) const
+QString PTextApp::displayPath(const QString &path) const
 {
     const QString home = QDir::homePath();
     if (path == home)
@@ -170,17 +170,17 @@ QString TextusApp::displayPath(const QString &path) const
     return path;
 }
 
-bool TextusApp::fileExists(const QString &path) const
+bool PTextApp::fileExists(const QString &path) const
 {
     return QFileInfo::exists(path);
 }
 
-QString TextusApp::formatSize(qint64 bytes) const
+QString PTextApp::formatSize(qint64 bytes) const
 {
     return QLocale().formattedDataSize(bytes, 1, QLocale::DataSizeTraditionalFormat);
 }
 
-void TextusApp::raiseMainWindow()
+void PTextApp::raiseMainWindow()
 {
     if (!m_window)
         return;
@@ -190,7 +190,7 @@ void TextusApp::raiseMainWindow()
     m_window->requestActivate();
 }
 
-void TextusApp::openSettings()
+void PTextApp::openSettings()
 {
     if (m_settingsWindow) {
         m_settingsWindow->show();
@@ -200,7 +200,7 @@ void TextusApp::openSettings()
     }
     if (!m_engine)
         return;
-    QQmlComponent component(m_engine, QStringLiteral("Textus"), QStringLiteral("SettingsWindow"));
+    QQmlComponent component(m_engine, QStringLiteral("PText"), QStringLiteral("SettingsWindow"));
     auto *window = qobject_cast<QQuickWindow *>(component.create());
     if (!window) {
         qWarning().noquote() << component.errorString();
@@ -217,19 +217,19 @@ void TextusApp::openSettings()
     window->requestActivate();
 }
 
-bool TextusApp::setAsDefaultEditor()
+bool PTextApp::setAsDefaultEditor()
 {
     const QString xdgMime = QStandardPaths::findExecutable(QStringLiteral("xdg-mime"));
     if (xdgMime.isEmpty())
         return false;
-    QStringList args{QStringLiteral("default"), QStringLiteral("textus.desktop")};
+    QStringList args{QStringLiteral("default"), QStringLiteral("ptext.desktop")};
     for (const char *m : kDefaultMimeTypes)
         args << QString::fromLatin1(m);
     // Sem shell: os argumentos vão direto para o programa
     return QProcess::execute(xdgMime, args) == 0;
 }
 
-bool TextusApp::isDefaultEditor() const
+bool PTextApp::isDefaultEditor() const
 {
     const QString xdgMime = QStandardPaths::findExecutable(QStringLiteral("xdg-mime"));
     if (xdgMime.isEmpty())
@@ -238,10 +238,10 @@ bool TextusApp::isDefaultEditor() const
     p.start(xdgMime, {QStringLiteral("query"), QStringLiteral("default"), QStringLiteral("text/plain")});
     if (!p.waitForFinished(2000))
         return false;
-    return p.readAllStandardOutput().trimmed() == "textus.desktop";
+    return p.readAllStandardOutput().trimmed() == "ptext.desktop";
 }
 
-int TextusApp::clearRecoveryData()
+int PTextApp::clearRecoveryData()
 {
     RecoveryManager *r = RecoveryManager::instance();
     return r ? r->clearData() : 0;

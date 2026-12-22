@@ -4,7 +4,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
 import QtQuick.Layouts
-import Textus
+import PText
 import Perspicio.UI
 
 // Ao abrir depois de uma falha (ou de faltar energia): oferece recuperar os documentos que
@@ -27,8 +27,8 @@ GlassDialog {
         }
         Text {
             text: Recovery.pending.length === 1
-                ? qsTr("O Textus foi fechado de forma inesperada e havia um documento com alterações não salvas.")
-                : qsTr("O Textus foi fechado de forma inesperada e havia %1 documentos com alterações não salvas.").arg(Recovery.pending.length)
+                ? qsTr("O PText foi fechado de forma inesperada e havia um documento com alterações não salvas.")
+                : qsTr("O PText foi fechado de forma inesperada e havia %1 documentos com alterações não salvas.").arg(Recovery.pending.length)
             color: Theme.subtext
             font.pixelSize: Theme.fontBody
             Layout.fillWidth: true
@@ -64,7 +64,7 @@ GlassDialog {
                             }
                             Text {
                                 width: parent.width
-                                text: (entry.modelData.path ? TextusApp.displayPath(entry.modelData.path) + "  ·  " : "")
+                                text: (entry.modelData.path ? PTextApp.displayPath(entry.modelData.path) + "  ·  " : "")
                                       + qsTr("cópia de %1").arg(Qt.formatDateTime(entry.modelData.savedAt, "dd/MM/yyyy HH:mm"))
                                 color: Theme.subtext
                                 font.pixelSize: Theme.fontCaption

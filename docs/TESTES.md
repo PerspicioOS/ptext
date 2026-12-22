@@ -1,4 +1,7 @@
-# Textus 0.1.0 — Relatório de testes
+# PText 0.1.1 — Relatório de testes
+
+> Relatório feito na versão 0.1.0, quando o aplicativo se chamava Textus. A 0.1.1 muda só a identidade
+> (nome PText); as capturas de tela e os números são daquela versão.
 
 ## Ambiente em que os testes rodaram
 
@@ -43,7 +46,7 @@ perder trabalho interrompido.
 | Teste | Resultado |
 |---|---|
 | Abrir sem arquivo: documento "Sem título" vazio, pronto para digitar | ✅ |
-| Digitar acentos, ç, €, CJK pela simulação de teclado | ✅ (com intervalo ≥ 30 ms entre teclas; abaixo disso o próprio xdotool perde caracteres ao remapear teclas — limitação da ferramenta, não do Textus) |
+| Digitar acentos, ç, €, CJK pela simulação de teclado | ✅ (com intervalo ≥ 30 ms entre teclas; abaixo disso o próprio xdotool perde caracteres ao remapear teclas — limitação da ferramenta, não do PText) |
 | Ponto de "não salvo" no título e nas abas; título da janela com "•" | ✅ |
 | Barra de abas, troca, fechar, ícone de "não salvo" | ✅ |
 | Pesquisa (Ctrl+F), contagem "3 de 36", próxima/anterior, destaque de todas | ✅ |
@@ -60,10 +63,10 @@ perder trabalho interrompido.
 | **Recuperação após SIGTERM** logo depois de digitar (antes de qualquer cópia automática) | ✅ |
 | Teclas não vazam para o editor com um diálogo aberto | ✅ (bug encontrado neste teste e corrigido) |
 | Ir para a linha (Ctrl+G) | ✅ |
-| `textus --help` / `--version` sem tela; opção inválida | ✅ |
+| `ptext --help` / `--version` sem tela; opção inválida | ✅ |
 | Recusa a rodar como root, sugerindo `sudoedit` | ✅ |
 | Argumento com espaços, acentos, `$(touch …)` e `; rm -rf`: tratado só como nome (nada executado) | ✅ |
-| Janela única: segundo `textus arquivo` vira aba na mesma janela; o segundo processo termina | ✅ |
+| Janela única: segundo `ptext arquivo` vira aba na mesma janela; o segundo processo termina | ✅ |
 | `--wait` só termina quando a aba é fechada | ✅ |
 | `.desktop` (`desktop-file-validate`) e AppStream (`appstreamcli validate`) | ✅ válidos |
 | Pacote-fonte Debian (`dpkg-buildpackage -S`) e lintian | ✅ (só aviso de Standards-Version 4.7.0, que o lintian do Ubuntu 24.04 ainda não conhece) |
@@ -86,7 +89,7 @@ janela é ativada ao abrir.
   "sem sobras" e de recusa sem tocar no original; não foi simulado o corte de energia no meio do
   `rename` (o próprio sistema de arquivos garante a atomicidade).
 - **Abrir pelo Fine**: o Fine abre arquivos pelo aplicativo padrão (`.desktop` + MIME); o `.desktop`
-  do Textus foi validado e aceita `%F`, mas o Fine não foi executado aqui.
+  do PText foi validado e aceita `%F`, mas o Fine não foi executado aqui.
 - **Leitores de tela**: a vista do editor tem nome e papel acessíveis, mas não expõe o texto para
   leitores de tela (ver [LIMITACOES.md](LIMITACOES.md)).
 - **Pacote .deb**: não foi possível gerar aqui (ver [LIMITACOES.md](LIMITACOES.md)).
@@ -98,7 +101,7 @@ janela é ativada ao abrir.
 2. Abrir sem arquivo e digitar com o teclado ABNT2 (acentos por tecla morta: ´ ~ ^ ` ¨ e ç).
 3. Conferir desfoque/transparência a 86% e a 74%, tema claro/escuro do sistema e cor de destaque.
 4. Abrir `codigo-10MB.cpp`, rolar rápido, digitar; abrir um log de 100 MB e pesquisar.
-5. Editar um arquivo no Textus e alterá-lo em outro editor (aviso); apagá-lo pelo Fine (aviso).
-6. Digitar sem salvar, `killall -9 textus`, abrir de novo (recuperação).
-7. Fine → botão direito → Abrir com → Textus; e Configurações › Comportamento › Editor padrão.
-8. `SUDO_EDITOR="textus --wait" sudoedit /etc/hosts`.
+5. Editar um arquivo no PText e alterá-lo em outro editor (aviso); apagá-lo pelo Fine (aviso).
+6. Digitar sem salvar, `killall -9 ptext`, abrir de novo (recuperação).
+7. Fine → botão direito → Abrir com → PText; e Configurações › Comportamento › Editor padrão.
+8. `SUDO_EDITOR="ptext --wait" sudoedit /etc/hosts`.

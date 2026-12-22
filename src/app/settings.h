@@ -7,9 +7,9 @@
 #include <QSettings>
 #include <QString>
 
-// Preferências do Textus, guardadas em ~/.config/Perspicio/Textus.conf ($XDG_CONFIG_HOME
+// Preferências do PText, guardadas em ~/.config/Perspicio/PText.conf ($XDG_CONFIG_HOME
 // respeitado), fora da pasta do programa: sobrevivem a atualizações e à desinstalação.
-// Histórico (arquivos recentes, sessão) fica separado, em ~/.local/state/textus.
+// Histórico (arquivos recentes, sessão) fica separado, em ~/.local/state/ptext.
 class Settings : public QObject
 {
     Q_OBJECT

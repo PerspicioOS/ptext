@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Textus
+import PText
 import Perspicio.UI
 
 // Pesquisa e substituição (Ctrl+F / Ctrl+H): painel flutuante no canto do texto, como a

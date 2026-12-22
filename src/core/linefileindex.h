@@ -16,7 +16,7 @@
 // Nada do arquivo fica na memória: só a posição (em bytes) do começo de cada linha. As linhas
 // visíveis são lidas do disco na hora de desenhar (o sistema guarda em cache o que foi lido).
 // O arquivo não é mapeado na memória de propósito: se outro programa o encurtasse enquanto
-// está aberto, um mapeamento derrubaria o Textus.
+// está aberto, um mapeamento derrubaria o PText.
 class LineFileIndex
 {
 public:

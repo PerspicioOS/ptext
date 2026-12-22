@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Textus
+import PText
 import Perspicio.UI
 
 // Barra inferior discreta: linha e coluna, palavras e caracteres à esquerda; linguagem,
@@ -50,7 +50,7 @@ Item {
                 const d = status.document
                 if (!d) return ""
                 if (status.viewerMode)
-                    return TextusApp.formatSize(d.fileSize)
+                    return PTextApp.formatSize(d.fileSize)
                 return (d.wordCount === 1 ? qsTr("1 palavra") : qsTr("%1 palavras").arg(status.n(d.wordCount)))
                     + "  ·  "
                     + (d.characterCount === 1 ? qsTr("1 caractere") : qsTr("%1 caracteres").arg(status.n(d.characterCount)))

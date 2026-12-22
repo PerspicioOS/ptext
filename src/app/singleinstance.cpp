@@ -32,7 +32,7 @@ QString SingleInstance::socketPath()
     QString dir = qEnvironmentVariable("XDG_RUNTIME_DIR");
     if (dir.isEmpty() || !QDir(dir).exists())
         dir = QDir::tempPath();
-    return dir + QStringLiteral("/textus-%1.socket").arg(::getuid());
+    return dir + QStringLiteral("/ptext-%1.socket").arg(::getuid());
 }
 
 bool SingleInstance::sendToRunning(const QStringList &files, bool wait)
@@ -57,7 +57,7 @@ bool SingleInstance::sendToRunning(const QStringList &files, bool wait)
     if (!reply.startsWith("ok"))
         return false;
     if (wait) {
-        // Espera o aviso de que as abas foram fechadas (ou o Textus fechou)
+        // Espera o aviso de que as abas foram fechadas (ou o PText fechou)
         reply = reply.mid(reply.indexOf('\n') + 1);
         while (!reply.contains("closed") && socket.state() == QLocalSocket::ConnectedState) {
             socket.waitForReadyRead(-1);

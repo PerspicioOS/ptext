@@ -3,7 +3,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
-import Textus
+import PText
 import Perspicio.UI
 
 // Barra de abas (aparece com dois documentos ou mais), logo abaixo da barra superior.

@@ -8,7 +8,7 @@
 class QLocalServer;
 class QLocalSocket;
 
-// Uma só janela do Textus por usuário: "textus arquivo.txt" com o Textus já aberto manda o
+// Uma só janela do PText por usuário: "ptext arquivo.txt" com o PText já aberto manda o
 // arquivo para a janela existente (nova aba) em vez de abrir outro programa.
 //
 // A conversa é por um soquete local em $XDG_RUNTIME_DIR (só o próprio usuário tem acesso).
@@ -23,7 +23,7 @@ public:
 
     static QString socketPath();
 
-    // Cliente: entrega os arquivos a um Textus aberto. Devolve false se não houver nenhum.
+    // Cliente: entrega os arquivos a um PText aberto. Devolve false se não houver nenhum.
     // Com "wait", só volta quando as abas forem fechadas (para git, sudoedit, crontab -e…).
     static bool sendToRunning(const QStringList &files, bool wait);
 

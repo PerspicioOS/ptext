@@ -8,7 +8,7 @@ import Perspicio.UI
 // Botão de alternância (liga/desliga) das configurações.
 // CÓPIA LOCAL da proposta "ProposalSwitch" da Perspicio UI Gallery, que ainda aguarda aprovação
 // e por isso não está no módulo Perspicio.UI. Quando o componente entrar na biblioteca, este
-// arquivo deve ser apagado e o Textus passa a usar o da biblioteca (veja docs/PERSPICIO-UI.md).
+// arquivo deve ser apagado e o PText passa a usar o da biblioteca (veja docs/PERSPICIO-UI.md).
 // Diferença: emite toggled() quando o usuário muda (para gravar a preferência).
 Row {
     id: sw

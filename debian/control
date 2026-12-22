@@ -1,4 +1,4 @@
-Source: textus
+Source: ptext
 Section: editors
 Priority: optional
 Maintainer: Perspicio OS <contato@perspicio.invalid>
@@ -22,11 +22,14 @@ Build-Depends: debhelper-compat (= 13),
                xvfb
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Homepage: https://github.com/PerspicioOS/textus
-Vcs-Git: https://github.com/PerspicioOS/textus.git
+Homepage: https://github.com/PerspicioOS/ptext
+Vcs-Git: https://github.com/PerspicioOS/ptext.git
 
-Package: textus
+Package: ptext
 Architecture: any
+Conflicts: textus (<< 0.1.1~)
+Replaces: textus (<< 0.1.1~)
+Provides: textus (= ${binary:Version})
 Depends: ${shlibs:Depends}, ${misc:Depends},
          qml6-module-qtquick,
          qml6-module-qtquick-controls,
@@ -39,7 +42,7 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
          qml6-module-perspicio-ui (<< 0.2~),
          qt6-svg-plugins
 Recommends: fonts-hack | fonts-dejavu-core, breeze-icon-theme, xdg-utils
-Description: Textus - editor de texto do Perspicio OS
+Description: PText - editor de texto do Perspicio OS
  Editor de texto nativo, leve e minimalista do Perspicio OS, feito em C++
  com Qt 6. Simples para uma anotação, eficiente para arquivos de
  configuração e capaz para código: abas, destaque de sintaxe para centenas
@@ -51,5 +54,7 @@ Description: Textus - editor de texto do Perspicio OS
  .
  Sem telemetria, sem rastreamento, funciona sem internet. O destaque de
  sintaxe usa o KSyntaxHighlighting (KDE); a aparência vem do Perspicio UI
- (qml6-module-perspicio-ui). Instalar o Textus não remove nem substitui
+ (qml6-module-perspicio-ui). Instalar o PText não remove nem substitui
  outros editores e não muda o editor padrão.
+ .
+ Substitui o Textus (nome antigo deste aplicativo) e aproveita os dados dele.

@@ -1,21 +1,21 @@
 find_package(Qt6 REQUIRED COMPONENTS Test)
 
 # Testes do núcleo (sem interface)
-function(textus_core_test name)
+function(ptext_core_test name)
     add_executable(${name} ${name}.cpp)
-    target_link_libraries(${name} PRIVATE textuscore Qt6::Test)
+    target_link_libraries(${name} PRIVATE ptextcore Qt6::Test)
     add_test(NAME ${name} COMMAND ${name})
     set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endfunction()
 
-textus_core_test(tst_encoding)
-textus_core_test(tst_fileio)
-textus_core_test(tst_textops)
-textus_core_test(tst_search)
-textus_core_test(tst_highlighter)
-textus_core_test(tst_layout)
-textus_core_test(tst_linefileindex)
-textus_core_test(tst_recovery)
+ptext_core_test(tst_encoding)
+ptext_core_test(tst_fileio)
+ptext_core_test(tst_textops)
+ptext_core_test(tst_search)
+ptext_core_test(tst_highlighter)
+ptext_core_test(tst_layout)
+ptext_core_test(tst_linefileindex)
+ptext_core_test(tst_recovery)
 
 # Testes da camada do aplicativo (documento, preferências, vista do editor), sem tela
 set(APP_SOURCES
@@ -36,14 +36,14 @@ set(APP_HEADERS
     ${PROJECT_SOURCE_DIR}/src/ui/editorview.h
     ${PROJECT_SOURCE_DIR}/src/ui/largefileview.h
 )
-function(textus_app_test name)
+function(ptext_app_test name)
     add_executable(${name} ${name}.cpp ${APP_SOURCES} ${APP_HEADERS})
     target_include_directories(${name} PRIVATE ${PROJECT_SOURCE_DIR}/src ${PROJECT_SOURCE_DIR}/src/app)
-    target_link_libraries(${name} PRIVATE textuscore Qt6::Test Qt6::Qml Qt6::Quick)
+    target_link_libraries(${name} PRIVATE ptextcore Qt6::Test Qt6::Qml Qt6::Quick)
     add_test(NAME ${name} COMMAND ${name})
     set_tests_properties(${name} PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen")
 endfunction()
 
-textus_app_test(tst_document)
-textus_app_test(tst_settings)
-textus_app_test(tst_editorview)
+ptext_app_test(tst_document)
+ptext_app_test(tst_settings)
+ptext_app_test(tst_editorview)

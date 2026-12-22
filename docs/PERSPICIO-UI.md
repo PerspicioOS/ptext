@@ -1,8 +1,8 @@
-# Textus e a Perspicio UI
+# PText e a Perspicio UI
 
-O Textus usa a **Perspicio UI 0.1.0** instalada no sistema (`import Perspicio.UI`, pacote
+O PText usa a **Perspicio UI 0.1.0** instalada no sistema (`import Perspicio.UI`, pacote
 `qml6-module-perspicio-ui`), pela API pública, como o Vox. **Nenhum arquivo da biblioteca foi
-alterado** e o Textus não leva cópia dela. A Perspicio UI Gallery não é dependência.
+alterado** e o PText não leva cópia dela. A Perspicio UI Gallery não é dependência.
 
 ## Componentes da biblioteca usados
 
@@ -18,7 +18,7 @@ alterado** e o Textus não leva cópia dela. A Perspicio UI Gallery não é depe
 | `GlassMenu`, `GlassMenuItem`, `GlassMenuSeparator` | menu principal, submenus, menu de contexto, menu da aba, codificação, final de linha |
 | `GlassDialog` | base dos diálogos novos (abaixo) |
 | `TextInputDialog` | "Ir para a linha" |
-| `AboutDialog` | "Sobre o Textus" |
+| `AboutDialog` | "Sobre o PText" |
 | `Toast` | avisos curtos |
 | `EmptyState` | erro ao abrir e arquivo binário |
 | `GlassProgressBar` | "Abrindo…" |
@@ -33,7 +33,7 @@ alteração do Vox 0.1.1, com aviso no cabeçalho. Já eram candidatos à biblio
 Vox; agora dois aplicativos usam o mesmo código, o que reforça mover para a Perspicio UI. Quando
 entrarem, estes arquivos devem ser apagados.
 
-### Novos no Textus — precisam da sua aprovação visual
+### Novos no PText — precisam da sua aprovação visual
 
 Todos feitos só com tokens do `Theme` (nenhuma cor, raio ou medida inventada além do indicado):
 
@@ -59,5 +59,5 @@ Todos feitos só com tokens do `Theme` (nenhuma cor, raio ou medida inventada al
 
 ## Sugestão para a biblioteca (sem alterar nada sem autorização)
 
-`GlassMenuItem` sem coluna de atalho: os menus do Textus não mostram os atalhos ao lado dos
+`GlassMenuItem` sem coluna de atalho: os menus do PText não mostram os atalhos ao lado dos
 itens. Uma propriedade `shortcutText` no `GlassMenuItem` ajudaria a descobrir os atalhos.

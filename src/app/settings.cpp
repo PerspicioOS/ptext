@@ -22,7 +22,7 @@ QString pick(const QString &v, std::initializer_list<const char *> allowed, cons
 
 Settings::Settings(QObject *parent)
     : QObject(parent)
-    , m_s(QStringLiteral("Perspicio"), QStringLiteral("Textus"))
+    , m_s(QStringLiteral("Perspicio"), QStringLiteral("PText"))
 {
     if (!g_instance)
         g_instance = this;

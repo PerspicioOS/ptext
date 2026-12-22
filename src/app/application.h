@@ -11,9 +11,9 @@
 
 #include <QQuickWindow>
 
-// Integração do Textus com o sistema e utilidades para a interface. Exposto ao QML como o
-// singleton "TextusApp".
-class TextusApp : public QObject
+// Integração do PText com o sistema e utilidades para a interface. Exposto ao QML como o
+// singleton "PTextApp".
+class PTextApp : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
@@ -26,9 +26,9 @@ class TextusApp : public QObject
     Q_PROPERTY(QString settingsFile READ settingsFile CONSTANT)
 
 public:
-    explicit TextusApp(QObject *parent);
-    static TextusApp *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
-    static TextusApp *instance();
+    explicit PTextApp(QObject *parent);
+    static PTextApp *create(QQmlEngine *qmlEngine, QJSEngine *jsEngine);
+    static PTextApp *instance();
 
     void setEngine(QQmlEngine *engine) { m_engine = engine; }
     void setMainWindow(QQuickWindow *w) { m_window = w; }
@@ -54,7 +54,7 @@ public:
 
     Q_INVOKABLE void openSettings();                     // uma só janela de configurações
     Q_INVOKABLE void raiseMainWindow();
-    // Torna o Textus o editor padrão de texto (só quando o usuário pede, nas configurações)
+    // Torna o PText o editor padrão de texto (só quando o usuário pede, nas configurações)
     Q_INVOKABLE bool setAsDefaultEditor();
     Q_INVOKABLE bool isDefaultEditor() const;
     Q_INVOKABLE int clearRecoveryData();

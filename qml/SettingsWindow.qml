@@ -4,11 +4,11 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Textus
+import PText
 import Perspicio.UI
 
-// Configurações do Textus: Aparência, Editor, Comportamento e Sobre. Mesmo padrão da janela de
-// configurações do Vox. Tudo é salvo na hora (~/.config/Perspicio/Textus.conf).
+// Configurações do PText: Aparência, Editor, Comportamento e Sobre. Mesmo padrão da janela de
+// configurações do Vox. Tudo é salvo na hora (~/.config/Perspicio/PText.conf).
 GlassWindow {
     id: settingsWindow
 
@@ -18,7 +18,7 @@ GlassWindow {
     height: 600
     minimumWidth: 640
     minimumHeight: 440
-    title: qsTr("Configurações do Textus")
+    title: qsTr("Configurações do PText")
 
     Shortcut { sequence: "Escape"; onActivated: settingsWindow.close() }
 
@@ -178,8 +178,8 @@ GlassWindow {
                             description: qsTr("Fontes de largura fixa (monoespaçadas), como nos editores de código.")
                             OptionSelector {
                                 options: {
-                                    const list = [{ value: "", text: qsTr("Padrão do sistema (%1)").arg(TextusApp.systemMonospaceFamily()) }]
-                                    const fams = TextusApp.monospaceFamilies()
+                                    const list = [{ value: "", text: qsTr("Padrão do sistema (%1)").arg(PTextApp.systemMonospaceFamily()) }]
+                                    const fams = PTextApp.monospaceFamilies()
                                     for (const f of fams) list.push({ value: f, text: f })
                                     return list
                                 }
@@ -335,7 +335,7 @@ GlassWindow {
                         Heading { text: qsTr("SESSÃO E RECUPERAÇÃO") }
                         SettingRow {
                             text: qsTr("Reabrir os arquivos da última vez")
-                            description: qsTr("Ao abrir o Textus sem nenhum arquivo, volta com as abas que estavam abertas.")
+                            description: qsTr("Ao abrir o PText sem nenhum arquivo, volta com as abas que estavam abertas.")
                             SettingSwitch { checked: Settings.restoreSession; Accessible.name: qsTr("Reabrir os arquivos da última vez")
                                             onToggled: c => Settings.restoreSession = c }
                         }
@@ -365,10 +365,10 @@ GlassWindow {
                         Line {}
                         SettingRow {
                             text: qsTr("Dados de recuperação")
-                            description: TextusApp.displayPath(Recovery.location)
+                            description: PTextApp.displayPath(Recovery.location)
                             PillButton {
                                 text: qsTr("Limpar")
-                                onClicked: { TextusApp.clearRecoveryData(); toast.show(qsTr("Dados de recuperação apagados.")) }
+                                onClicked: { PTextApp.clearRecoveryData(); toast.show(qsTr("Dados de recuperação apagados.")) }
                             }
                         }
 
@@ -399,17 +399,17 @@ GlassWindow {
                         Heading { text: qsTr("SISTEMA") }
                         SettingRow {
                             text: qsTr("Editor de texto padrão")
-                            description: qsTr("Faz os arquivos de texto abrirem no Textus (pelo Fine, por exemplo). Também dá para escolher em Configurações do sistema › Aplicativos padrão.")
+                            description: qsTr("Faz os arquivos de texto abrirem no PText (pelo Fine, por exemplo). Também dá para escolher em Configurações do sistema › Aplicativos padrão.")
                             PillButton {
                                 id: defaultButton
-                                property bool isDefault: TextusApp.isDefaultEditor()
-                                text: isDefault ? qsTr("Já é o padrão") : qsTr("Usar o Textus")
+                                property bool isDefault: PTextApp.isDefaultEditor()
+                                text: isDefault ? qsTr("Já é o padrão") : qsTr("Usar o PText")
                                 enabled: !isDefault
                                 opacity: enabled ? 1 : Theme.opacityDisabledButton
                                 onClicked: {
-                                    if (TextusApp.setAsDefaultEditor()) {
+                                    if (PTextApp.setAsDefaultEditor()) {
                                         isDefault = true
-                                        toast.show(qsTr("Pronto! Os arquivos de texto agora abrem no Textus."))
+                                        toast.show(qsTr("Pronto! Os arquivos de texto agora abrem no PText."))
                                     } else {
                                         toast.show(qsTr("Não foi possível mudar o aplicativo padrão."))
                                     }
@@ -430,15 +430,15 @@ GlassWindow {
                             Layout.topMargin: 18
                             spacing: 16
                             Image {
-                                source: "qrc:/textus/icons/textus.svg"
+                                source: "qrc:/ptext/icons/ptext.svg"
                                 sourceSize: Qt.size(144, 144)
                                 Layout.preferredWidth: 72
                                 Layout.preferredHeight: 72
                             }
                             ColumnLayout {
                                 spacing: 2
-                                Text { text: "Textus"; color: Theme.text; font.pixelSize: Theme.fontHeader; font.weight: Font.DemiBold }
-                                Text { text: qsTr("Versão %1").arg(TextusApp.version); color: Theme.subtext; font.pixelSize: Theme.fontBody }
+                                Text { text: "PText"; color: Theme.text; font.pixelSize: Theme.fontHeader; font.weight: Font.DemiBold }
+                                Text { text: qsTr("Versão %1").arg(PTextApp.version); color: Theme.subtext; font.pixelSize: Theme.fontBody }
                                 Text { text: qsTr("Editor de texto do Perspicio OS"); color: Theme.subtext; font.pixelSize: Theme.fontBody }
                             }
                         }
@@ -449,15 +449,15 @@ GlassWindow {
                         Heading { text: qsTr("BIBLIOTECAS") }
                         Info {
                             text: qsTr("Qt %1 — LGPL-3.0 (The Qt Company)\nKSyntaxHighlighting %2 — MIT (KDE), o destaque de sintaxe do Kate e do KWrite\nPerspicio UI — MIT (Perspicio OS)")
-                                      .arg(TextusApp.qtVersion).arg(TextusApp.syntaxVersion)
+                                      .arg(PTextApp.qtVersion).arg(PTextApp.syntaxVersion)
                         }
                         Heading { text: qsTr("REPOSITÓRIO") }
-                        Info { text: "https://github.com/PerspicioOS/textus" }
+                        Info { text: "https://github.com/PerspicioOS/ptext" }
                         Heading { text: qsTr("ARQUIVOS") }
                         Info {
                             color: Theme.subtext
                             font.pixelSize: Theme.fontSmall
-                            text: qsTr("Configurações: %1\nRecuperação: %2").arg(TextusApp.settingsFile).arg(TextusApp.displayPath(Recovery.location))
+                            text: qsTr("Configurações: %1\nRecuperação: %2").arg(PTextApp.settingsFile).arg(PTextApp.displayPath(Recovery.location))
                         }
                     }
                 }

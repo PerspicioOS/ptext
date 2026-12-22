@@ -21,7 +21,7 @@ QString DocumentManager::statePath()
     QString state = qEnvironmentVariable("XDG_STATE_HOME");
     if (state.isEmpty() || !QDir::isAbsolutePath(state))
         state = QDir::homePath() + QStringLiteral("/.local/state");
-    return state + QStringLiteral("/textus");
+    return state + QStringLiteral("/ptext");
 }
 
 DocumentManager::DocumentManager(QObject *parent)
@@ -212,7 +212,7 @@ void DocumentManager::closeDocument(Document *doc)
     else
         setCurrentIndex(qMax(0, next));
 
-    // Avisos de "textus --wait"
+    // Avisos de "ptext --wait"
     for (int i = m_closeWatches.size() - 1; i >= 0; --i) {
         m_closeWatches[i].docs.removeAll(doc);
         if (m_closeWatches[i].docs.isEmpty()) {

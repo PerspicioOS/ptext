@@ -1,0 +1,10 @@
+[Desktop Entry]
+# Ponte com o nome antigo (Textus): mantém associações de arquivos e atalhos fixados. Fica fora do menu.
+Type=Application
+Name=PText
+Exec=ptext %F
+Icon=ptext
+Terminal=false
+NoDisplay=true
+StartupNotify=true
+StartupWMClass=ptext

@@ -72,7 +72,7 @@ private slots:
     {
         const QString root = m_dir.filePath(QStringLiteral("r3"));
         RecoveryStore other(root);
-        QVERIFY(other.beginSession());                  // "outro Textus" aberto (este processo)
+        QVERIFY(other.beginSession());                  // "outro PText" aberto (este processo)
         QVERIFY(other.write(QStringLiteral("doc-1"), QJsonObject{{QStringLiteral("title"), QStringLiteral("a")}}, QStringLiteral("a")));
         RecoveryStore me(root);
         QVERIFY(me.beginSession());

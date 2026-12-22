@@ -8,7 +8,7 @@
 
 #include <KSyntaxHighlighting/State>
 
-// Dados que o Textus guarda em cada linha (bloco) do documento: estado do destaque de sintaxe,
+// Dados que o PText guarda em cada linha (bloco) do documento: estado do destaque de sintaxe,
 // trechos coloridos, situação do layout e contagem de palavras. Tudo é recalculado sob demanda,
 // só para as linhas que mudaram.
 struct FormatRun {

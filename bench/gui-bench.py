@@ -3,25 +3,25 @@
 # Copyright (c) 2026 Perspicio OS
 """Medições do aplicativo de verdade (janela, QML, Perspicio UI).
 
-Uso:  python3 bench/gui-bench.py CAMINHO_DO_TEXTUS PASTA_DOS_ARQUIVOS [repetições]
+Uso:  python3 bench/gui-bench.py CAMINHO_DO_PTEXT PASTA_DOS_ARQUIVOS [repetições]
 
 Precisa de uma tela (Wayland/X11 ou Xvfb). Cada medição roda N vezes; mostra a mediana.
-- Inicialização: do exec até o primeiro quadro desenhado (TEXTUS_BENCH_PROBE=frame).
-- Abrir arquivo: do exec até o documento aberto e desenhado (TEXTUS_BENCH_PROBE=loaded).
+- Inicialização: do exec até o primeiro quadro desenhado (PTEXT_BENCH_PROBE=frame).
+- Abrir arquivo: do exec até o documento aberto e desenhado (PTEXT_BENCH_PROBE=loaded).
 - Memória: RSS e PSS (/proc/PID/smaps_rollup) com o programa parado na tela.
 - CPU ocioso: tempo de CPU gasto em 10 s sem mexer em nada.
 """
 import os, subprocess, sys, time, statistics
 
-textus, folder = sys.argv[1], sys.argv[2]
+ptext, folder = sys.argv[1], sys.argv[2]
 runs = int(sys.argv[3]) if len(sys.argv) > 3 else 5
-base_env = dict(os.environ, TEXTUS_BENCH_LINGER="0")
+base_env = dict(os.environ, PTEXT_BENCH_LINGER="0")
 
 
 def probe(args, mode, extra_env=None):
-    env = dict(base_env, TEXTUS_BENCH_PROBE=mode, **(extra_env or {}))
+    env = dict(base_env, PTEXT_BENCH_PROBE=mode, **(extra_env or {}))
     t0 = time.time()
-    p = subprocess.Popen([textus, "--new-instance"] + args, cwd=folder, env=env,
+    p = subprocess.Popen([ptext, "--new-instance"] + args, cwd=folder, env=env,
                          stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
     for line in p.stdout:
         if line.startswith("PROBE "):
@@ -39,8 +39,8 @@ def median_probe(args, mode, extra_env=None):
 
 def mem_and_cpu(args, settle=4.0, idle=10.0, extra_env=None):
     env = dict(base_env, **(extra_env or {}))
-    env.pop("TEXTUS_BENCH_PROBE", None)
-    p = subprocess.Popen([textus, "--new-instance"] + args, cwd=folder, env=env,
+    env.pop("PTEXT_BENCH_PROBE", None)
+    p = subprocess.Popen([ptext, "--new-instance"] + args, cwd=folder, env=env,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(settle)
 

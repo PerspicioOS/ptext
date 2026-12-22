@@ -199,32 +199,32 @@ void EditorView::applyLayoutParams()
     m_maxTopValid = false;
 }
 
-#define TEXTUS_SETTER(name, member, after) \
+#define PTEXT_SETTER(name, member, after) \
     if (member == name) return; \
     member = name; \
     after; \
     emit appearanceChanged(); \
     update();
 
-void EditorView::setFontFamily(const QString &f) { TEXTUS_SETTER(f, m_fontFamily, applyLayoutParams()) }
-void EditorView::setFontPointSize(qreal s) { TEXTUS_SETTER(s, m_fontPointSize, applyLayoutParams(); ensureCursorVisible()) }
-void EditorView::setLineSpacing(qreal f) { TEXTUS_SETTER(f, m_lineSpacing, applyLayoutParams()) }
-void EditorView::setTabWidth(int w) { TEXTUS_SETTER(w, m_tabWidth, applyLayoutParams()) }
-void EditorView::setWordWrap(bool on) { TEXTUS_SETTER(on, m_wordWrap, applyLayoutParams(); ensureCursorVisible(); emit scrollChanged()) }
-void EditorView::setShowLineNumbers(bool on) { TEXTUS_SETTER(on, m_lineNumbers, applyLayoutParams()) }
-void EditorView::setHighlightCurrentLine(bool on) { TEXTUS_SETTER(on, m_highlightLine, (void)0) }
-void EditorView::setShowWhitespace(bool on) { TEXTUS_SETTER(on, m_showWhitespace, applyLayoutParams()) }
-void EditorView::setCursorBlink(bool on) { TEXTUS_SETTER(on, m_blink, resetBlink()) }
-void EditorView::setSyntaxHighlighting(bool on) { TEXTUS_SETTER(on, m_syntax, applyDocumentAppearance()) }
-void EditorView::setDarkTheme(bool on) { TEXTUS_SETTER(on, m_dark, applyDocumentAppearance()) }
-void EditorView::setTextColor(const QColor &c) { TEXTUS_SETTER(c, m_textColor, applyDocumentAppearance()) }
-void EditorView::setSelectionColor(const QColor &c) { TEXTUS_SETTER(c, m_selectionColor, (void)0) }
-void EditorView::setCurrentLineColor(const QColor &c) { TEXTUS_SETTER(c, m_currentLineColor, (void)0) }
-void EditorView::setGutterColor(const QColor &c) { TEXTUS_SETTER(c, m_gutterColor, (void)0) }
-void EditorView::setCursorColor(const QColor &c) { TEXTUS_SETTER(c, m_cursorColor, (void)0) }
-void EditorView::setSearchColor(const QColor &c) { TEXTUS_SETTER(c, m_searchColor, (void)0) }
+void EditorView::setFontFamily(const QString &f) { PTEXT_SETTER(f, m_fontFamily, applyLayoutParams()) }
+void EditorView::setFontPointSize(qreal s) { PTEXT_SETTER(s, m_fontPointSize, applyLayoutParams(); ensureCursorVisible()) }
+void EditorView::setLineSpacing(qreal f) { PTEXT_SETTER(f, m_lineSpacing, applyLayoutParams()) }
+void EditorView::setTabWidth(int w) { PTEXT_SETTER(w, m_tabWidth, applyLayoutParams()) }
+void EditorView::setWordWrap(bool on) { PTEXT_SETTER(on, m_wordWrap, applyLayoutParams(); ensureCursorVisible(); emit scrollChanged()) }
+void EditorView::setShowLineNumbers(bool on) { PTEXT_SETTER(on, m_lineNumbers, applyLayoutParams()) }
+void EditorView::setHighlightCurrentLine(bool on) { PTEXT_SETTER(on, m_highlightLine, (void)0) }
+void EditorView::setShowWhitespace(bool on) { PTEXT_SETTER(on, m_showWhitespace, applyLayoutParams()) }
+void EditorView::setCursorBlink(bool on) { PTEXT_SETTER(on, m_blink, resetBlink()) }
+void EditorView::setSyntaxHighlighting(bool on) { PTEXT_SETTER(on, m_syntax, applyDocumentAppearance()) }
+void EditorView::setDarkTheme(bool on) { PTEXT_SETTER(on, m_dark, applyDocumentAppearance()) }
+void EditorView::setTextColor(const QColor &c) { PTEXT_SETTER(c, m_textColor, applyDocumentAppearance()) }
+void EditorView::setSelectionColor(const QColor &c) { PTEXT_SETTER(c, m_selectionColor, (void)0) }
+void EditorView::setCurrentLineColor(const QColor &c) { PTEXT_SETTER(c, m_currentLineColor, (void)0) }
+void EditorView::setGutterColor(const QColor &c) { PTEXT_SETTER(c, m_gutterColor, (void)0) }
+void EditorView::setCursorColor(const QColor &c) { PTEXT_SETTER(c, m_cursorColor, (void)0) }
+void EditorView::setSearchColor(const QColor &c) { PTEXT_SETTER(c, m_searchColor, (void)0) }
 
-#undef TEXTUS_SETTER
+#undef PTEXT_SETTER
 
 void EditorView::geometryChange(const QRectF &newGeometry, const QRectF &oldGeometry)
 {

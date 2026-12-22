@@ -2,7 +2,7 @@
 // Copyright (c) 2026 Perspicio OS
 import QtQuick
 import QtQuick.Layouts
-import Textus
+import PText
 import Perspicio.UI
 
 // Área do documento atual: avisos (arquivo alterado no disco, somente leitura, arquivo
@@ -76,11 +76,11 @@ Item {
                 case "deleted":
                     return qsTr("«%1» não está mais no disco (foi movido, renomeado ou excluído). Seu texto continua aqui.").arg(d.fileName)
                 case "viewer":
-                    return qsTr("Arquivo grande (%1): aberto só para leitura, para não travar. Busca e cópia continuam disponíveis.").arg(TextusApp.formatSize(d.fileSize))
+                    return qsTr("Arquivo grande (%1): aberto só para leitura, para não travar. Busca e cópia continuam disponíveis.").arg(PTextApp.formatSize(d.fileSize))
                 case "viewerOnly":
                     return d.encoding === "ISO-8859-1" && d.fileSize < 32 * 1024 * 1024
                         ? qsTr("Arquivo binário aberto só para leitura. Caracteres de controle aparecem como símbolos.")
-                        : qsTr("Arquivo muito grande (%1): disponível só para leitura.").arg(TextusApp.formatSize(d.fileSize))
+                        : qsTr("Arquivo muito grande (%1): disponível só para leitura.").arg(PTextApp.formatSize(d.fileSize))
                 case "readonly":
                     return d.readOnlyReason
                 case "large":

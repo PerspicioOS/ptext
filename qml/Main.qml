@@ -5,10 +5,10 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Layouts
-import Textus
+import PText
 import Perspicio.UI
 
-// Janela do Textus: barra superior compacta (nome do documento, novo documento, menu, botões
+// Janela do PText: barra superior compacta (nome do documento, novo documento, menu, botões
 // de janela), barra de abas (com dois documentos ou mais), área de edição e barra de status.
 // Sem tela de boas-vindas: abre pronto para escrever.
 GlassWindow {
@@ -29,7 +29,7 @@ GlassWindow {
     height: 640
     minimumWidth: 480
     minimumHeight: 300
-    title: doc ? doc.fileName + (doc.modified ? " •" : "") + " — Textus" : "Textus"
+    title: doc ? doc.fileName + (doc.modified ? " •" : "") + " — PText" : "PText"
     frameColor: Qt.rgba(Theme.windowBg.r, Theme.windowBg.g, Theme.windowBg.b, glassAlpha)
 
     Binding { target: Theme; property: "scheme"; value: Settings.theme }
@@ -48,14 +48,14 @@ GlassWindow {
         function onCurrentChanged() { pane.focusText() }
     }
     Connections {
-        target: TextusApp
+        target: PTextApp
         function onNotify(message) { toast.show(message) }
     }
 
     // ---------- Arquivos ----------
     function newDocument() { Documents.newDocument() }
     function openFiles() {
-        openDialog.currentFolder = TextusApp.folderUrl(doc ? doc.filePath : "")
+        openDialog.currentFolder = PTextApp.folderUrl(doc ? doc.filePath : "")
         openDialog.open()
     }
 
@@ -103,9 +103,9 @@ GlassWindow {
     function saveAs(d, done) {
         saveDialog.target = d
         saveDialog.done = done
-        saveDialog.currentFolder = TextusApp.folderUrl(d.filePath)
-        saveDialog.selectedFile = TextusApp.pathToUrl(
-            (d.filePath !== "" ? d.filePath : TextusApp.urlToPath(saveDialog.currentFolder) + "/" + d.fileName + ".txt"))
+        saveDialog.currentFolder = PTextApp.folderUrl(d.filePath)
+        saveDialog.selectedFile = PTextApp.pathToUrl(
+            (d.filePath !== "" ? d.filePath : PTextApp.urlToPath(saveDialog.currentFolder) + "/" + d.fileName + ".txt"))
         saveDialog.open()
     }
     function saveAll() {
@@ -196,7 +196,7 @@ GlassWindow {
         if (!doc || pane.viewerMode) return
         picker.mode = "language"
         picker.title = qsTr("Linguagem do destaque")
-        const list = TextusApp.languages()
+        const list = PTextApp.languages()
         list.unshift({ name: "", label: qsTr("Automática (pelo nome e pelo conteúdo)"), section: "", priority: true })
         picker.items = list
         picker.current = doc.languageAutomatic ? "" : (doc.language === "" ? "None" : doc.language)
@@ -206,7 +206,7 @@ GlassWindow {
         if (!doc) return
         picker.mode = mode
         picker.title = mode === "reopen" ? qsTr("Reabrir com a codificação") : qsTr("Converter ao salvar para")
-        picker.items = TextusApp.encodings()
+        picker.items = PTextApp.encodings()
         picker.current = doc.encoding
         picker.open()
     }
@@ -282,9 +282,9 @@ GlassWindow {
                 delegate: GlassMenuItem {
                     id: recentItem
                     required property string modelData
-                    text: recentItem.modelData.split("/").pop() + "   ·   " + TextusApp.displayPath(recentItem.modelData.substring(0, recentItem.modelData.lastIndexOf("/")))
+                    text: recentItem.modelData.split("/").pop() + "   ·   " + PTextApp.displayPath(recentItem.modelData.substring(0, recentItem.modelData.lastIndexOf("/")))
                     onTriggered: {
-                        if (TextusApp.fileExists(recentItem.modelData)) Documents.openFile(recentItem.modelData)
+                        if (PTextApp.fileExists(recentItem.modelData)) Documents.openFile(recentItem.modelData)
                         else { toast.show(qsTr("O arquivo não existe mais.")); Documents.removeRecent(recentItem.modelData) }
                     }
                 }
@@ -356,8 +356,8 @@ GlassWindow {
             Entry { text: qsTr("Fechar todas"); onTriggered: win.requestCloseAll() }
         }
         GlassMenuSeparator {}
-        Entry { text: qsTr("Configurações…"); onTriggered: TextusApp.openSettings() }
-        Entry { text: qsTr("Sobre o Textus"); onTriggered: aboutDialog.open() }
+        Entry { text: qsTr("Configurações…"); onTriggered: PTextApp.openSettings() }
+        Entry { text: qsTr("Sobre o PText"); onTriggered: aboutDialog.open() }
         GlassMenuSeparator {}
         Entry { text: qsTr("Sair"); onTriggered: win.close() }
     }
@@ -390,7 +390,7 @@ GlassWindow {
         Entry {
             text: qsTr("Abrir a pasta do arquivo")
             visible: tabMenu.target !== null && !tabMenu.target.untitled
-            onTriggered: Qt.openUrlExternally(TextusApp.folderUrl(tabMenu.target.filePath))
+            onTriggered: Qt.openUrlExternally(PTextApp.folderUrl(tabMenu.target.filePath))
         }
     }
 
@@ -541,9 +541,9 @@ GlassWindow {
 
     AboutDialog {
         id: aboutDialog
-        appName: "Textus"
-        version: TextusApp.version
-        iconSource: "qrc:/textus/icons/textus.svg"
+        appName: "PText"
+        version: PTextApp.version
+        iconSource: "qrc:/ptext/icons/ptext.svg"
         description: qsTr("Editor de texto do Perspicio OS")
         details: qsTr("Software livre · Licença MIT\nSem anúncios, sem rastreamento, funciona sem internet.")
         onClosed: pane.focusText()
@@ -596,7 +596,7 @@ GlassWindow {
                     id: titleText
                     anchors.verticalCenter: parent.verticalCenter
                     width: Math.min(implicitWidth, parent.width - 20)
-                    text: win.doc ? win.doc.fileName : "Textus"
+                    text: win.doc ? win.doc.fileName : "PText"
                     color: Theme.text
                     font.pixelSize: Theme.fontTitle
                     font.weight: Font.DemiBold

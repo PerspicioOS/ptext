@@ -23,6 +23,7 @@
 #include "app/application.h"
 #include "app/document.h"
 #include "app/documentmanager.h"
+#include "app/legacymigration.h"
 #include "app/recoverymanager.h"
 #include "app/settings.h"
 #include "app/singleinstance.h"
@@ -64,33 +65,33 @@ QString resolvePath(const QString &arg)
 
 int main(int argc, char *argv[])
 {
-    // 1) Linha de comando, sem interface: "textus --help" e "textus --version" funcionam sem tela
+    // 1) Linha de comando, sem interface: "ptext --help" e "ptext --version" funcionam sem tela
     LaunchOptions launch;
     {
         QCoreApplication core(argc, argv);
-        core.setApplicationName(QStringLiteral("Textus"));
-        core.setApplicationVersion(QStringLiteral(TEXTUS_VERSION));
+        core.setApplicationName(QStringLiteral("PText"));
+        core.setApplicationVersion(QStringLiteral(PTEXT_VERSION));
 
         QCommandLineParser parser;
         parser.setApplicationDescription(QStringLiteral(
-            "Textus - editor de texto do Perspicio OS\n\n"
+            "PText - editor de texto do Perspicio OS\n\n"
             "Exemplos:\n"
-            "  textus\n"
-            "  textus documento.txt\n"
-            "  textus arquivo1.txt arquivo2.json\n"
-            "  textus --encoding windows-1252 antigo.txt\n"
-            "  EDITOR=\"textus --wait\" git commit"));
+            "  ptext\n"
+            "  ptext documento.txt\n"
+            "  ptext arquivo1.txt arquivo2.json\n"
+            "  ptext --encoding windows-1252 antigo.txt\n"
+            "  EDITOR=\"ptext --wait\" git commit"));
         const QCommandLineOption helpOption = parser.addHelpOption();
         const QCommandLineOption versionOption = parser.addVersionOption();
         const QCommandLineOption encodingOption({QStringLiteral("e"), QStringLiteral("encoding")},
             QStringLiteral("Abre os arquivos com esta codificação (ex.: UTF-8, ISO-8859-1, windows-1252)."),
             QStringLiteral("codificação"));
         const QCommandLineOption newInstanceOption({QStringLiteral("n"), QStringLiteral("new-instance")},
-            QStringLiteral("Abre uma janela separada, mesmo com o Textus já aberto."));
+            QStringLiteral("Abre uma janela separada, mesmo com o PText já aberto."));
         const QCommandLineOption waitOption({QStringLiteral("w"), QStringLiteral("wait")},
             QStringLiteral("Só termina quando os arquivos forem fechados (para git, crontab -e, sudoedit…)."));
         const QCommandLineOption rootOption(QStringLiteral("allow-root"),
-            QStringLiteral("Permite abrir o Textus como administrador (root). Não recomendado."));
+            QStringLiteral("Permite abrir o PText como administrador (root). Não recomendado."));
         parser.addOption(encodingOption);
         parser.addOption(newInstanceOption);
         parser.addOption(waitOption);
@@ -99,7 +100,7 @@ int main(int argc, char *argv[])
                                      QStringLiteral("[arquivos…]"));
 
         if (!parser.parse(core.arguments())) {
-            QTextStream(stderr) << parser.errorText() << "\n" << "Use textus --help para ver as opções.\n";
+            QTextStream(stderr) << parser.errorText() << "\n" << "Use ptext --help para ver as opções.\n";
             return 2;
         }
         if (parser.isSet(helpOption))
@@ -108,16 +109,16 @@ int main(int argc, char *argv[])
             parser.showVersion();
 
         if (::geteuid() == 0 && !parser.isSet(rootOption)) {
-            QTextStream(stderr) << "O Textus não deve ser aberto como administrador (root).\n"
+            QTextStream(stderr) << "O PText não deve ser aberto como administrador (root).\n"
                                    "Para editar um arquivo do sistema com segurança, use:\n"
-                                   "    SUDO_EDITOR=\"textus --wait\" sudoedit /caminho/do/arquivo\n";
+                                   "    SUDO_EDITOR=\"ptext --wait\" sudoedit /caminho/do/arquivo\n";
             return 1;
         }
         const QStringList pos = parser.positionalArguments();
         for (const QString &a : pos) {
             const QString p = resolvePath(a);
             if (QFileInfo(p).isDir()) {
-                QTextStream(stderr) << "textus: «" << a << "» é uma pasta, não um arquivo.\n";
+                QTextStream(stderr) << "ptext: «" << a << "» é uma pasta, não um arquivo.\n";
                 continue;
             }
             launch.files << p;
@@ -126,7 +127,7 @@ int main(int argc, char *argv[])
         launch.newInstance = parser.isSet(newInstanceOption);
         launch.wait = parser.isSet(waitOption);
 
-        // Já existe um Textus aberto? Entrega os arquivos para ele.
+        // Já existe um PText aberto? Entrega os arquivos para ele.
         if (!launch.newInstance && launch.encoding.isEmpty()
             && SingleInstance::sendToRunning(launch.files, launch.wait))
             return 0;
@@ -134,12 +135,12 @@ int main(int argc, char *argv[])
 
     // 2) Interface
     QGuiApplication app(argc, argv);
-    app.setApplicationName(QStringLiteral("Textus"));
+    app.setApplicationName(QStringLiteral("PText"));
     app.setOrganizationName(QStringLiteral("Perspicio"));
-    app.setApplicationDisplayName(QStringLiteral("Textus"));
-    app.setApplicationVersion(QStringLiteral(TEXTUS_VERSION));
-    QGuiApplication::setDesktopFileName(QStringLiteral("textus"));
-    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("textus"), QIcon(QStringLiteral(":/textus/icons/textus.svg"))));
+    app.setApplicationDisplayName(QStringLiteral("PText"));
+    app.setApplicationVersion(QStringLiteral(PTEXT_VERSION));
+    QGuiApplication::setDesktopFileName(QStringLiteral("ptext"));
+    app.setWindowIcon(QIcon::fromTheme(QStringLiteral("ptext"), QIcon(QStringLiteral(":/ptext/icons/ptext.svg"))));
 
     // Estilo "Basic": o mais leve, e deixa o visual todo por conta do Perspicio UI
     QQuickStyle::setStyle(QStringLiteral("Basic"));
@@ -147,8 +148,12 @@ int main(int argc, char *argv[])
         QIcon::setThemeName(QStringLiteral("breeze"));
     QIcon::setFallbackThemeName(QStringLiteral("hicolor"));
 
+    // Dados e associações do Textus (nome antigo), antes de abrir as configurações
+    LegacyMigration::fileAssociations();
+    LegacyMigration::userData();
+
     Settings settings;
-    TextusApp textusApp(nullptr);
+    PTextApp ptextApp(nullptr);
     DocumentManager documents(nullptr);
     RecoveryManager recovery(nullptr);
 
@@ -161,7 +166,7 @@ int main(int argc, char *argv[])
         for (const QString &f : files)
             if (Document *d = documents.openFile(f))
                 opened << d;
-        textusApp.raiseMainWindow();
+        ptextApp.raiseMainWindow();
         if (wait && socket) {
             QPointer<QLocalSocket> s(socket);
             documents.watchForClose(opened, [s] {
@@ -202,21 +207,21 @@ int main(int argc, char *argv[])
 
     QQmlApplicationEngine engine;
     engine.addImageProvider(QStringLiteral("icon"), new IconProvider);
-    textusApp.setEngine(&engine);
-    engine.loadFromModule("Textus", "Main");
+    ptextApp.setEngine(&engine);
+    engine.loadFromModule("PText", "Main");
     if (engine.rootObjects().isEmpty())
         return 1;
-    textusApp.setMainWindow(qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst()));
+    ptextApp.setMainWindow(qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst()));
 
-    // Medição de desempenho (docs/DESEMPENHO.md): TEXTUS_BENCH_PROBE=frame imprime o tempo até o
+    // Medição de desempenho (docs/DESEMPENHO.md): PTEXT_BENCH_PROBE=frame imprime o tempo até o
     // primeiro quadro; =loaded, até o documento atual terminar de abrir e ser desenhado. Depois sai.
-    const QByteArray probe = qgetenv("TEXTUS_BENCH_PROBE");
+    const QByteArray probe = qgetenv("PTEXT_BENCH_PROBE");
     if (!probe.isEmpty()) {
         auto *window = qobject_cast<QQuickWindow *>(engine.rootObjects().constFirst());
         auto report = [window] {
             QObject::connect(window, &QQuickWindow::frameSwapped, window, [] {
                 QTextStream(stdout) << "PROBE " << QDateTime::currentMSecsSinceEpoch() << Qt::endl;
-                QTimer::singleShot(qEnvironmentVariableIntValue("TEXTUS_BENCH_LINGER"), qApp, &QCoreApplication::quit);
+                QTimer::singleShot(qEnvironmentVariableIntValue("PTEXT_BENCH_LINGER"), qApp, &QCoreApplication::quit);
             }, Qt::SingleShotConnection);
             window->update();
         };

@@ -8,9 +8,9 @@
 
 // Cópias de recuperação dos documentos não salvos.
 //
-// Ficam em $XDG_STATE_HOME/textus/recovery (normalmente ~/.local/state/textus/recovery), numa
-// pasta por sessão do Textus, só com permissão do próprio usuário (pasta 0700, arquivos 0600).
-// O arquivo original nunca é tocado. Quando o Textus fecha normalmente, a pasta da sessão é
+// Ficam em $XDG_STATE_HOME/ptext/recovery (normalmente ~/.local/state/ptext/recovery), numa
+// pasta por sessão do PText, só com permissão do próprio usuário (pasta 0700, arquivos 0600).
+// O arquivo original nunca é tocado. Quando o PText fecha normalmente, a pasta da sessão é
 // apagada; se ela continuar lá na próxima abertura (e o processo dono não existir mais), houve
 // uma falha, e os documentos podem ser recuperados.
 class RecoveryStore

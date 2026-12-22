@@ -8,7 +8,7 @@ o Kate do KDE. Não é uma IDE nem um processador de textos.
 
 ![PText](docs/images/ptext-principal.png)
 
-- Versão: **0.1.1** · Licença: **MIT** · Plataforma: Linux (referência: Debian 13 + KDE Plasma/Wayland)
+- Versão: **0.1.2** · Licença: **MIT** · Plataforma: Linux (referência: Debian 13 + KDE Plasma/Wayland)
 - Feito em C++17, Qt 6 e QML, com a aparência da **Perspicio UI** (Liquid Glass)
 - Quarto aplicativo nativo do ecossistema, depois do Fine, do PImage e do Vox
 
@@ -96,7 +96,7 @@ Depois, na pasta do PText:
 
 ```sh
 ./build-deb.sh                           # instala as dependências de compilação e gera o .deb
-sudo apt install ../ptext_0.1.1_amd64.deb
+sudo apt install ../ptext_0.1.2_amd64.deb
 ```
 
 Compilar sem empacotar:
@@ -130,7 +130,7 @@ documentos nem configurações.
 O PText é o antigo Textus, com outro nome. Instale o pacote novo por cima, sem desinstalar o antigo: ele substitui o `textus` sozinho. Feche o
 Textus antes, para que as últimas alterações dele entrem na cópia.
 
-    sudo apt install ../ptext_0.1.1_amd64.deb
+    sudo apt install ../ptext_0.1.2_amd64.deb
 
 Na primeira abertura, o PText **copia** os dados do Textus:
 

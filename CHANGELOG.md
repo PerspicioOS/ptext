@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.3 — 2026-12-23
+
+- Automated Debian builds and cryptographically verified build provenance.
+
 ## 0.1.2 — 2026-12-22
 
 - Regularização da rastreabilidade entre código-fonte e pacote DEB.

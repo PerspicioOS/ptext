@@ -45,6 +45,7 @@ struct LaunchOptions {
     QString encoding;
     bool newInstance = false;
     bool wait = false;
+    int line = 0;              // do primeiro arquivo; 0 = onde ele abrir
 };
 
 // Argumentos são só dados: viram caminhos absolutos (relativos à pasta atual). Nada passa por
@@ -79,6 +80,7 @@ int main(int argc, char *argv[])
             "  ptext\n"
             "  ptext documento.txt\n"
             "  ptext arquivo1.txt arquivo2.json\n"
+            "  ptext --line 120 programa.cpp\n"
             "  ptext --encoding windows-1252 antigo.txt\n"
             "  EDITOR=\"ptext --wait\" git commit"));
         const QCommandLineOption helpOption = parser.addHelpOption();
@@ -90,11 +92,14 @@ int main(int argc, char *argv[])
             QStringLiteral("Abre uma janela separada, mesmo com o PText já aberto."));
         const QCommandLineOption waitOption({QStringLiteral("w"), QStringLiteral("wait")},
             QStringLiteral("Só termina quando os arquivos forem fechados (para git, crontab -e, sudoedit…)."));
+        const QCommandLineOption lineOption({QStringLiteral("l"), QStringLiteral("line")},
+            QStringLiteral("Abre o primeiro arquivo nesta linha (a partir de 1)."), QStringLiteral("número"));
         const QCommandLineOption rootOption(QStringLiteral("allow-root"),
             QStringLiteral("Permite abrir o PText como administrador (root). Não recomendado."));
         parser.addOption(encodingOption);
         parser.addOption(newInstanceOption);
         parser.addOption(waitOption);
+        parser.addOption(lineOption);
         parser.addOption(rootOption);
         parser.addPositionalArgument(QStringLiteral("arquivos"), QStringLiteral("Arquivos para abrir."),
                                      QStringLiteral("[arquivos…]"));
@@ -114,6 +119,14 @@ int main(int argc, char *argv[])
                                    "    SUDO_EDITOR=\"ptext --wait\" sudoedit /caminho/do/arquivo\n";
             return 1;
         }
+        if (parser.isSet(lineOption)) {
+            bool ok = false;
+            launch.line = parser.value(lineOption).toInt(&ok);
+            if (!ok || launch.line < 1) {
+                QTextStream(stderr) << "ptext: número de linha inválido: " << parser.value(lineOption) << "\n";
+                return 2;
+            }
+        }
         const QStringList pos = parser.positionalArguments();
         for (const QString &a : pos) {
             const QString p = resolvePath(a);
@@ -129,7 +142,7 @@ int main(int argc, char *argv[])
 
         // Já existe um PText aberto? Entrega os arquivos para ele.
         if (!launch.newInstance && launch.encoding.isEmpty()
-            && SingleInstance::sendToRunning(launch.files, launch.wait))
+            && SingleInstance::sendToRunning(launch.files, launch.wait, launch.line))
             return 0;
     }
 
@@ -161,11 +174,13 @@ int main(int argc, char *argv[])
     if (!launch.newInstance)
         instance.listen();
     QObject::connect(&instance, &SingleInstance::filesRequested, &app,
-                     [&](const QStringList &files, bool wait, QLocalSocket *socket) {
+                     [&](const QStringList &files, bool wait, int line, QLocalSocket *socket) {
         QList<Document *> opened;
         for (const QString &f : files)
             if (Document *d = documents.openFile(f))
                 opened << d;
+        if (line > 0 && !opened.isEmpty())
+            documents.requestLine(opened.constFirst(), line);
         ptextApp.raiseMainWindow();
         if (wait && socket) {
             QPointer<QLocalSocket> s(socket);
@@ -200,6 +215,8 @@ int main(int argc, char *argv[])
     // Documentos iniciais: os da linha de comando, a sessão anterior, ou um documento vazio
     for (const QString &f : std::as_const(launch.files))
         documents.openFile(f, launch.encoding);
+    if (launch.line > 0 && !launch.files.isEmpty())
+        documents.requestLine(documents.documentForPath(launch.files.constFirst()), launch.line);
     if (launch.files.isEmpty() && settings.restoreSession())
         documents.restoreSession();
     if (documents.count() == 0)

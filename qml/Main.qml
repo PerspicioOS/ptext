@@ -40,16 +40,31 @@ GlassWindow {
             recoveryDialog.open()
         else
             pane.focusText()
+        Qt.callLater(goToRequestedLine)
     }
     onActiveChanged: if (active) { Documents.checkAllOnDisk(); if (!modalOpen) pane.focusText() }
 
     Connections {
         target: Documents
-        function onCurrentChanged() { pane.focusText() }
+        function onCurrentChanged() { pane.focusText(); Qt.callLater(win.goToRequestedLine) }
+        function onLineRequested() { Qt.callLater(win.goToRequestedLine) }
+    }
+    Connections {
+        target: win.doc
+        function onStateChanged() { Qt.callLater(win.goToRequestedLine) }
     }
     Connections {
         target: PTextApp
         function onNotify(message) { toast.show(message) }
+    }
+
+    // Pedido de "ptext --line", atendido quando o texto já está na tela
+    function goToRequestedLine() {
+        if (!pane.viewerMode && !pane.editorMode)
+            return
+        const line = Documents.takeLine(win.doc)
+        if (line > 0)
+            win.activeView.goToLine(line)
     }
 
     // ---------- Arquivos ----------

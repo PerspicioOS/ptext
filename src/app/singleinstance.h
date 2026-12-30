@@ -25,14 +25,14 @@ public:
 
     // Cliente: entrega os arquivos a um PText aberto. Devolve false se não houver nenhum.
     // Com "wait", só volta quando as abas forem fechadas (para git, sudoedit, crontab -e…).
-    static bool sendToRunning(const QStringList &files, bool wait);
+    static bool sendToRunning(const QStringList &files, bool wait, int line = 0);
 
     // Servidor: passa a receber pedidos
     bool listen();
 
 signals:
     // "reply" deve ser chamado quando as abas pedidas fecharem (só se wait for true)
-    void filesRequested(const QStringList &files, bool wait, QLocalSocket *socket);
+    void filesRequested(const QStringList &files, bool wait, int line, QLocalSocket *socket);
 
 private:
     void onConnection();

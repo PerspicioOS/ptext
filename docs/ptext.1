@@ -1,5 +1,5 @@
 .\" PText — manual. Licença MIT. Copyright (c) 2026 Perspicio OS
-.TH PTEXT 1 "dezembro de 2026" "PText 0.1.1" "Perspicio OS"
+.TH PTEXT 1 "dezembro de 2026" "PText 0.1.4" "Perspicio OS"
 .SH NOME
 ptext \- editor de texto do Perspicio OS
 .SH SINOPSE
@@ -17,6 +17,9 @@ vazio e é criado ao salvar.
 .TP
 .BR \-e ", " \-\-encoding " " \fIcodificação\fR
 Abre os arquivos com a codificação indicada (por exemplo UTF-8, ISO-8859-1, windows-1252).
+.TP
+.BR \-l ", " \-\-line " " \fInúmero\fR
+Abre o primeiro arquivo nesta linha (a primeira é 1). Além do fim, vai para a última.
 .TP
 .BR \-n ", " \-\-new\-instance
 Abre uma janela separada, mesmo com o PText já aberto.
@@ -37,6 +40,7 @@ Mostra a versão.
 ptext
 ptext documento.txt
 ptext arquivo1.txt arquivo2.json
+ptext \-\-line 120 programa.cpp
 EDITOR="ptext \-\-wait" git commit
 SUDO_EDITOR="ptext \-\-wait" sudoedit /etc/fstab
 .fi

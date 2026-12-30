@@ -1,3 +1,10 @@
+ptext (0.1.4) unstable; urgency=medium
+
+  * ptext --line=<numero> abre o arquivo na linha pedida.
+  * Declara X-Perspicio-OpenLine no .desktop, usado pelo Scout.
+
+ -- Perspicio OS <contato@perspicio.invalid>  Wed, 30 Dec 2026 10:00:00 -0300
+
 ptext (0.1.3) unstable; urgency=medium
 
   * Automated Debian builds and cryptographically verified build

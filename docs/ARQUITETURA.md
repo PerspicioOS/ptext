@@ -160,7 +160,9 @@ sessão; SIGTERM/SIGHUP (desligamento) fazem uma cópia imediata e mantêm as c�
 ### Janela única
 `SingleInstance`: soquete local em `$XDG_RUNTIME_DIR` (só o usuário), mensagem JSON com caminhos
 absolutos (resolvidos pelo processo que recebeu os argumentos), limite de 1 MB. Com `--wait`, o
-soquete fica aberto até as abas pedidas fecharem.
+soquete fica aberto até as abas pedidas fecharem. `--line` vai num campo `line`, que um PText mais
+antigo ignora; o `DocumentManager` guarda o pedido até o arquivo terminar de ser lido. O `.desktop`
+declara `X-Perspicio-OpenLine=true`, para outros aplicativos saberem que podem pedir uma linha.
 
 ## 4. Interface
 

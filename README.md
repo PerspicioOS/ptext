@@ -8,7 +8,7 @@ o Kate do KDE. Não é uma IDE nem um processador de textos.
 
 ![PText](docs/images/ptext-principal.png)
 
-- Versão: **0.1.3** · Licença: **MIT** · Plataforma: Linux (referência: Debian 13 + KDE Plasma/Wayland)
+- Versão: **0.1.4** · Licença: **MIT** · Plataforma: Linux (referência: Debian 13 + KDE Plasma/Wayland)
 - Feito em C++17, Qt 6 e QML, com a aparência da **Perspicio UI** (Liquid Glass)
 - Quarto aplicativo nativo do ecossistema, depois do Fine, do PImage e do Vox
 
@@ -73,6 +73,7 @@ e Ctrl+Shift+T só valem com a janela do PText ativa.
 ptext                                   # documento vazio (ou a sessão anterior, se ligada)
 ptext documento.txt                     # abre (caminhos relativos, com espaços e acentos)
 ptext script.py arquivo2.json           # vários arquivos, uma aba cada
+ptext --line 120 programa.cpp            # abre nesta linha, também com o PText já aberto
 ptext --encoding windows-1252 antigo.txt
 ptext --new-instance                    # outra janela
 EDITOR="ptext --wait" git commit
@@ -96,7 +97,7 @@ Depois, na pasta do PText:
 
 ```sh
 ./build-deb.sh                           # instala as dependências de compilação e gera o .deb
-sudo apt install ../ptext_0.1.3_amd64.deb
+sudo apt install ../ptext_0.1.4_amd64.deb
 ```
 
 Compilar sem empacotar:
@@ -130,7 +131,7 @@ documentos nem configurações.
 O PText é o antigo Textus, com outro nome. Instale o pacote novo por cima, sem desinstalar o antigo: ele substitui o `textus` sozinho. Feche o
 Textus antes, para que as últimas alterações dele entrem na cópia.
 
-    sudo apt install ../ptext_0.1.3_amd64.deb
+    sudo apt install ../ptext_0.1.4_amd64.deb
 
 Na primeira abertura, o PText **copia** os dados do Textus:
 

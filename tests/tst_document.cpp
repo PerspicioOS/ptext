@@ -96,6 +96,21 @@ private slots:
         QCOMPARE(read(p), bytes);
     }
 
+    void requestedLine()    // "ptext --line": guardado até a janela buscá-lo, uma vez só
+    {
+        DocumentManager m(nullptr);
+        QSignalSpy requested(&m, &DocumentManager::lineRequested);
+        Document *first = m.newDocument(), *second = m.newDocument();
+        m.requestLine(first, 51);
+        QCOMPARE(requested.size(), 1);
+        QCOMPARE(m.takeLine(second), 0);
+        QCOMPARE(m.takeLine(nullptr), 0);
+        QCOMPARE(m.takeLine(first), 51);
+        QCOMPARE(m.takeLine(first), 0);
+        m.requestLine(nullptr, 9);    // o arquivo não abriu
+        QCOMPARE(m.takeLine(nullptr), 0);
+        QCOMPARE(requested.size(), 1);
+    }
     void editAndSave()
     {
         const QString p = write(QStringLiteral("edit.txt"), "um\r\ndois\r\n");

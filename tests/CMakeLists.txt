@@ -47,3 +47,13 @@ endfunction()
 ptext_app_test(tst_document)
 ptext_app_test(tst_settings)
 ptext_app_test(tst_editorview)
+
+ptext_core_test(tst_singleinstance)
+target_sources(tst_singleinstance PRIVATE ${PROJECT_SOURCE_DIR}/src/app/singleinstance.cpp ${PROJECT_SOURCE_DIR}/src/app/singleinstance.h)
+target_include_directories(tst_singleinstance PRIVATE ${PROJECT_SOURCE_DIR}/src)
+target_link_libraries(tst_singleinstance PRIVATE Qt6::Network)
+
+# Linha de comando do executável de verdade, sem tela
+add_test(NAME tst_cli COMMAND ${CMAKE_COMMAND}
+         -DPTEXT=$<TARGET_FILE:ptext> -DVERSION=${PROJECT_VERSION} -DDESKTOP=${PROJECT_SOURCE_DIR}/data/ptext.desktop
+         -P ${CMAKE_CURRENT_SOURCE_DIR}/tst_cli.cmake)

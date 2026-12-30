@@ -4,6 +4,7 @@
 
 #include <QList>
 #include <QObject>
+#include <QPointer>
 #include <QQmlEngine>
 #include <QSettings>
 #include <QStringList>
@@ -56,6 +57,10 @@ public:
     Q_INVOKABLE void removeRecent(const QString &path);
     Q_INVOKABLE void checkAllOnDisk();
 
+    // "ptext --line": o arquivo pode ainda estar sendo lido, então o pedido espera a janela buscá-lo
+    void requestLine(Document *doc, int line);
+    Q_INVOKABLE int takeLine(Document *doc);    // 0 = nenhum pedido
+
     Document *documentForPath(const QString &path) const;
     void addRecent(const QString &path);
     void applyRecentLimit();
@@ -79,6 +84,7 @@ signals:
     void closedChanged();
     void recentChanged();
     void documentOpened(Document *doc);
+    void lineRequested();
     void documentClosing(Document *doc);
 
 private:
@@ -90,6 +96,8 @@ private:
     QList<Document *> m_docs;
     int m_current = -1;
     int m_nextUid = 1;
+    QPointer<Document> m_lineDocument;
+    int m_line = 0;
     struct Closed { QString path; int position; };
     QList<Closed> m_closed;
     QStringList m_recent;

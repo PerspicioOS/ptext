@@ -35,7 +35,7 @@ QString SingleInstance::socketPath()
     return dir + QStringLiteral("/ptext-%1.socket").arg(::getuid());
 }
 
-bool SingleInstance::sendToRunning(const QStringList &files, bool wait)
+bool SingleInstance::sendToRunning(const QStringList &files, bool wait, int line)
 {
     QLocalSocket socket;
     socket.connectToServer(socketPath());
@@ -44,6 +44,8 @@ bool SingleInstance::sendToRunning(const QStringList &files, bool wait)
     QJsonObject msg;
     msg.insert(QStringLiteral("files"), QJsonArray::fromStringList(files));
     msg.insert(QStringLiteral("wait"), wait);
+    if (line > 0)
+        msg.insert(QStringLiteral("line"), line);    // um PText mais antigo ignora
     socket.write(QJsonDocument(msg).toJson(QJsonDocument::Compact) + '\n');
     if (!socket.waitForBytesWritten(2000))
         return false;
@@ -106,7 +108,7 @@ void SingleInstance::onConnection()
             const bool wait = msg.value(QStringLiteral("wait")).toBool();
             socket->write("ok\n");
             socket->flush();
-            emit filesRequested(files, wait, socket);
+            emit filesRequested(files, wait, msg.value(QStringLiteral("line")).toInt(), socket);
             if (!wait)
                 socket->disconnectFromServer();
         });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4 — 2026-12-30
+
+- `ptext --line <número> arquivo` abre o arquivo nesta linha, também com o PText já aberto e em arquivos muito grandes. O `.desktop` declara `X-Perspicio-OpenLine=true`, para outros aplicativos saberem que podem pedir.
+
 ## 0.1.3 — 2026-12-23
 
 - Automated Debian builds and cryptographically verified build provenance.

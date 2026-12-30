@@ -6,6 +6,8 @@
 #include "filewatcher.h"
 #include "settings.h"
 
+#include <utility>
+
 #include <QDir>
 #include <QFileInfo>
 #include <QTextDocument>
@@ -179,6 +181,22 @@ Document *DocumentManager::openFile(const QString &pathOrUrl, const QString &enc
     }, Qt::SingleShotConnection);
     emit documentOpened(doc);
     return doc;
+}
+
+void DocumentManager::requestLine(Document *doc, int line)
+{
+    m_lineDocument = doc;
+    m_line = doc ? line : 0;
+    if (m_line > 0)
+        emit lineRequested();
+}
+
+int DocumentManager::takeLine(Document *doc)
+{
+    if (!doc || doc != m_lineDocument)
+        return 0;
+    m_lineDocument.clear();
+    return std::exchange(m_line, 0);
 }
 
 void DocumentManager::openFiles(const QStringList &pathsOrUrls)
